@@ -31,6 +31,21 @@ Use the official Creator Skills with your preferred compatible AI agent to desig
 
 Describe the world you imagine. Let AI assist with its construction. Enter the world and see what happens.
 
+## Skills
+
+### [tavern-in-heaven-script-authoring](tavern-in-heaven-script-authoring/SKILL.md)
+
+Write, expand, upgrade and review a Tavern in Heaven scenario (a `.spworld.json` world package) and its worldbook.
+
+- **Two ways in:** start from nothing, or start from a SillyTavern worldbook or character card.
+- **Truth and lore kept apart:** places, people, relations and states go in the package; the worldbook carries what the narrator should know.
+- **Worldbook craft:** depth injection, mutually exclusive groups, probability, sticky/cooldown/delay, secondary keys, recursion, timed constants, short forms, draw macros.
+- **Game state:** custom state bars, time-based states, organisations, items, NPC states.
+- **75 proven designs** in 15 groups, with recipes by genre (`references/一流剧本设计矩阵.md`).
+- **A worked example:** how the large cultivation scenario 九垓 is built, with numbers.
+
+**How to use:** copy the folder into your agent's skills directory (for Claude Code: `~/.claude/skills/`). Then ask your agent to write or improve a scenario. The skill is written in Chinese; agents can use it in any language.
+
 ## Our philosophy
 
 A world is more than a collection of characters and prompts.
