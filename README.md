@@ -5,7 +5,7 @@ Official AI agent skills and scenario creation toolkit for Tavern in Heaven. Bui
 
 **Don't just write a story. Create a world that can continue without you.**
 
-[English] · [简体中文]
+**English** · [简体中文](README.zh-CN.md)
 
 Official scenario creation skills for **Tavern in Heaven**, developed by Klinamen.
 
