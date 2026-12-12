@@ -1,2 +1,58 @@
 # -tavern-in-heaven-skills
 Official AI agent skills and scenario creation toolkit for Tavern in Heaven. Build characters, worlds, game mechanics, and persistent interactive stories.
+
+# Tavern in Heaven — Creator Skills
+
+**Don't just write a story. Create a world that can continue without you.**
+
+[English] · [简体中文]
+
+Official scenario creation skills for **Tavern in Heaven**, developed by Klinamen.
+
+Tavern in Heaven is an AI-powered interactive world platform where stories emerge from player decisions, persistent memory, characters, world states, and evolving game mechanics.
+
+This repository aims to make world creation accessible to everyone through reusable AI agent skills, scenario specifications, creation templates, and development tools.
+
+## What can you create?
+
+- Persistent interactive worlds
+- Characters with distinct personalities and relationships
+- Role-playing and life simulation scenarios
+- Cultivation, fantasy, and science fiction worlds
+- Economic, political, and social simulations
+- Custom progression systems and game mechanics
+- Dynamic worldbooks and interconnected lore
+
+## Create with AI
+
+You don't need to be a programmer to build a world.
+
+Use the official Creator Skills with your preferred compatible AI agent to design, develop, validate, and refine scenarios for Tavern in Heaven.
+
+Describe the world you imagine. Let AI assist with its construction. Enter the world and see what happens.
+
+## Our philosophy
+
+A world is more than a collection of characters and prompts.
+
+It has history, rules, consequences, relationships, and possibilities. Its inhabitants should feel alive, its past should matter, and its future should remain unwritten.
+
+We believe AI should not merely generate stories. It should make new forms of interactive worlds possible.
+
+## Community
+
+We welcome scenario creators, writers, game designers, developers, and anyone interested in experimenting with AI-native interactive experiences.
+
+Contribute new skills, improve existing creation workflows, share examples, or help us discover new possibilities for AI-driven worlds.
+
+## About Klinamen
+
+Klinamen develops AI-native infrastructure for persistent interactive worlds and simulation systems.
+
+Tavern in Heaven is our first consumer application exploring these possibilities.
+
+[klinamen.eu](https://klinamen.eu)
+
+---
+
+**Every world begins with a possibility.**
