@@ -43,6 +43,7 @@ Write, expand, upgrade and review a Tavern in Heaven scenario (a `.spworld.json`
 - **Game state:** custom state bars, time-based states, organisations, items, NPC states.
 - **75 proven designs** in 15 groups, with recipes by genre (`references/一流剧本设计矩阵.md`).
 - **A worked example:** how the large cultivation scenario 九垓 is built, with numbers.
+- **Runtime and narrative consistency:** [lessons from ten maintenance releases](tavern-in-heaven-script-authoring/references/运行语义与叙事一致性.md), including repeatable events, autonomous scheduling, actual settlement, knowledge injection, simulation isolation, and lightweight regression checks (Chinese reference).
 
 **How to use:** copy the folder into your agent's skills directory (for Claude Code: `~/.claude/skills/`). Then ask your agent to write or improve a scenario. The skill is written in Chinese; agents can use it in any language.
 
