@@ -319,9 +319,10 @@ Tavern in Heaven 剧本和酒馆卡最大的区别，就是要详细设定状态
 世界书放在 `knowledge_sources[].entries`。可用写法：大包可以拆成几本书，世界规则、人物、剧集、图鉴各一本，`package.knowledge_refs` 里列全。一本书只放一类，改一处不牵连别处。
 - **常驻**（`activation.kind: "always"`）：每回合都进。只放全世界都要的一两句，越短越好。可用写法：年代题材可以再加两张小卡：时代锚定（这一年有什么、没有什么）和词汇替换表（现代词换成当年的说法）。
 - **关键词**（`activation.kind: "keyword"`，`keywords: [...]`）：有人说到才进。
-- `scope` 有两种：
-  - `world_public`：NPC 也知道。
-  - `world_restricted`：只给讲故事的模型，NPC 不知道。秘密用这种。绝密不行：主持人看得到这种条目，绝密的答案按 4.10.2 用 `entries` 绑上。
+- `scope` 常用两种：
+  - `world_public`：可供公共世界知识使用，不证明每个NPC实际知情。
+  - `world_restricted`：限制知识使用范围，主持模型仍可能读取；不能当作逐NPC或玩家的秘密授权。绝密答案按目标版本实际支持的事实/知情与揭示路径（见4.10.2）处理，同时避免在人物卡、short、开局和推演资料泄露。
+  - 其他作用域（如 `actor_private`、`organization_scoped`）须核对目标版本对 ownership、调用主体及数据来源的实际授权规则后使用。
 - 要用高级写法，就把 `activation` 写成 `world_info`（5.4）。
 
 ### 5.2 体积和常驻
