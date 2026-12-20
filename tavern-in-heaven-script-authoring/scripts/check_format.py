@@ -334,7 +334,7 @@ def check_storylets(world, pack, problems, hints, where):
             if first in ("set_want", "learn_skill"):
                 hints["学技能或打算排在第一个结果，旧版会拒绝整个选项"].append(f"{cid}：{first}")
             held = [q for q in walk_conditions([s.get("preconditions"), c.get("requires")]) if q["cond"] == "item_held_by"]
-            gained = set()
+            gained, opened = set(), set()
             for hook in hooks:
                 for why in check_hook(world, hook, here):
                     problems["选项的结果会被拒绝"].append(f"{cid}：{why}")
@@ -347,6 +347,11 @@ def check_storylets(world, pack, problems, hints, where):
                 if spender and spender not in {(fixed_id(q.get("holder")), q.get("item")) for q in held} | gained:
                     hints["给东西或变换东西，没写谁手里有（item_held_by）"].append(f"{cid}：{spender[0]} 的 {spender[1]}")
                 gained |= gains(hook)
+                box, take = (hook.get("open_container"), hook.get("take")) if isinstance(hook, dict) else (None, None)
+                if isinstance(box, dict):
+                    opened.add(box.get("container"))
+                if isinstance(take, dict) and take.get("from_container") and take["from_container"] not in opened:
+                    hints["从容器里拿东西，没有先打开（open_container）"].append(f"{cid}：{take['from_container']}")
                 move = hook.get("move") if isinstance(hook, dict) else None
                 if isinstance(move, dict) and here and (fixed_id(move.get("actor")), fixed_id(move.get("to"))) == ("player", here):
                     hints["玩家已经在那里，又走去那里，旧版会拒绝整个选项"].append(cid)
@@ -469,6 +474,12 @@ def selftest():
     pay["hooks"].append(give)
     pay["requires"].append({"cond": "item_held_by", "item": "hemp", "holder": "player"})
     assert check(paid) == ({}, {})
+    take = {"take": {"actor": "player", "item": "lamp", "from_container": "dock_chest"}}
+    broken("没有先打开", lambda c: c["storylets"]["storylets"][0]["choices"][0]["hooks"].append(take), hint=True)
+    unlocked = copy.deepcopy(good)
+    unlocked["package"]["starting_config"]["storylets"]["storylets"][0]["choices"][0]["hooks"] += [
+        {"open_container": {"actor": "player", "container": "dock_chest"}}, take]
+    assert check(unlocked) == ({}, {})
     broken("没有结果", lambda c: c["storylets"]["storylets"][0]["choices"][1].update(hooks=[]))
     in_story("永远不成立", "preconditions", [{"cond": "fact_known", "actor": "player", "fact": "no_such"}])
     in_story("永远不成立", "preconditions", [{"cond": "state_field_eq", "actor": "player", "key": "ferry.stage", "value": {"enum": "完成"}}])
