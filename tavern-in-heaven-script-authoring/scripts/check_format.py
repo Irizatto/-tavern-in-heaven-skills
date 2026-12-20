@@ -255,9 +255,29 @@ def check_hook(world, hook, here):
             to, who = fixed_id(h.get("to")), fixed_id(h.get("actor"))
             if to is not None and to not in world.places:
                 bad.append(f"move：地点 {to} 不在 places 里")
-            elif to is not None and who == "player" and to == here:
-                bad.append(f"move：玩家已经在 {to}，走到原地会被拒绝")
     return bad
+
+
+def spends(hook):
+    """这个结果要谁手里的什么东西：(人, 物)；不要就是 None。"""
+    if isinstance(hook, dict):
+        g, t = hook.get("give_item"), hook.get("transform_item")
+        if isinstance(g, dict) and fixed_id(g.get("from")):
+            return fixed_id(g["from"]), g.get("item")
+        if isinstance(t, dict) and fixed_id(t.get("actor")):
+            return fixed_id(t["actor"]), t.get("from_item")
+    return None
+
+
+def gains(hook):
+    """这个结果让谁手里多了什么。"""
+    out = set()
+    for name, who, item in (("give_item", "to", "item"), ("grant_item", "to", "item"),
+                            ("take", "actor", "item"), ("transform_item", "actor", "into_item")):
+        h = hook.get(name) if isinstance(hook, dict) else None
+        if isinstance(h, dict) and fixed_id(h.get(who)):
+            out.add((fixed_id(h[who]), h.get(item)))
+    return out
 
 
 def check_storylets(world, pack, problems, hints, where):
@@ -302,6 +322,8 @@ def check_storylets(world, pack, problems, hints, where):
                 modulo = True
         if modulo:
             hints["用了 world_time_modulo：从开局那一刻数起，不是钟点；要按钟点就用 time_of_day"].append(sid)
+        if choices and all(any(isinstance(h, dict) and "give_item" in h and spends(h) and spends(h)[0] == "player" for h in c.get("hooks") or []) for c in choices):
+            hints["每个选项都要玩家付出东西，没有不付的"].append(sid)
         for c in choices:
             cid = f"{sid} 的选项 {c.get('id')}"
             hooks = c.get("hooks") or []
@@ -310,7 +332,9 @@ def check_storylets(world, pack, problems, hints, where):
                 continue
             first = next(iter(hooks[0]), "") if isinstance(hooks[0], dict) else ""
             if first in ("set_want", "learn_skill"):
-                problems["选项的结果会被拒绝"].append(f"{cid}：{first} 不能排在第一个")
+                hints["学技能或打算排在第一个结果，旧版会拒绝整个选项"].append(f"{cid}：{first}")
+            held = [q for q in walk_conditions([s.get("preconditions"), c.get("requires")]) if q["cond"] == "item_held_by"]
+            gained = set()
             for hook in hooks:
                 for why in check_hook(world, hook, here):
                     problems["选项的结果会被拒绝"].append(f"{cid}：{why}")
@@ -319,7 +343,14 @@ def check_storylets(world, pack, problems, hints, where):
                     pair = (fixed_id(tell.get("speaker")), tell["fact"])
                     if pair[0] and pair not in world.knows and pair not in told:
                         hints["说话的人开局不知道这条事实，也没有奇遇告诉他"].append(f"{cid}：{pair[0]} 说 {pair[1]}")
-                if isinstance(hook, dict) and "move" in hook:
+                spender = spends(hook)
+                if spender and spender not in {(fixed_id(q.get("holder")), q.get("item")) for q in held} | gained:
+                    hints["给东西或变换东西，没写谁手里有（item_held_by）"].append(f"{cid}：{spender[0]} 的 {spender[1]}")
+                gained |= gains(hook)
+                move = hook.get("move") if isinstance(hook, dict) else None
+                if isinstance(move, dict) and here and (fixed_id(move.get("actor")), fixed_id(move.get("to"))) == ("player", here):
+                    hints["玩家已经在那里，又走去那里，旧版会拒绝整个选项"].append(cid)
+                if move:
                     here = None  # 走开以后，后面的结果不再按原来的地点核
 
 
@@ -424,15 +455,27 @@ def selftest():
         0, {"mutate_state": {"actor": "player", "key": "ferry.favor", "value": {"gauge": 101}}}))
     broken("会被拒绝", lambda c: c["storylets"]["storylets"][0]["choices"][0]["hooks"].insert(
         0, {"mutate_state": {"actor": "player", "key": "ferry.stage", "value": {"enum": "完成"}}}))
-    broken("会被拒绝", lambda c: c["storylets"]["storylets"][0]["choices"][1].update(
-        hooks=[{"move": {"actor": "player", "to": {"fixed": "dock"}}}]))
+    broken("走去那里", lambda c: c["storylets"]["storylets"][0]["choices"][1].update(
+        hooks=[{"move": {"actor": "player", "to": {"fixed": "dock"}}}]), hint=True)
+    give = {"give_item": {"from": "player", "to": {"fixed": "boatman"}, "item": "hemp", "quantity": 3}}
+
+    def all_pay(c):
+        for choice in c["storylets"]["storylets"][0]["choices"]:
+            choice["hooks"].append(give)
+    broken("没写谁手里有", all_pay, hint=True)
+    broken("每个选项都要玩家付出东西", all_pay, hint=True)
+    paid = copy.deepcopy(good)
+    pay = paid["package"]["starting_config"]["storylets"]["storylets"][0]["choices"][0]
+    pay["hooks"].append(give)
+    pay["requires"].append({"cond": "item_held_by", "item": "hemp", "holder": "player"})
+    assert check(paid) == ({}, {})
     broken("没有结果", lambda c: c["storylets"]["storylets"][0]["choices"][1].update(hooks=[]))
     in_story("永远不成立", "preconditions", [{"cond": "fact_known", "actor": "player", "fact": "no_such"}])
     in_story("永远不成立", "preconditions", [{"cond": "state_field_eq", "actor": "player", "key": "ferry.stage", "value": {"enum": "完成"}}])
     in_story("player_facing", "player_facing", False, hint=True)
     in_story("冷却", "once", False, hint=True)
-    broken("会被拒绝", lambda c: c["storylets"]["storylets"][0]["choices"][0]["hooks"].insert(
-        0, {"learn_skill": {"who": "player", "skill": "打绳结", "level": "入门"}}))
+    broken("排在第一个结果", lambda c: c["storylets"]["storylets"][0]["choices"][0]["hooks"].insert(
+        0, {"learn_skill": {"who": "player", "skill": "打绳结", "level": "入门"}}), hint=True)
     broken("说话的人", lambda c: c.update(knowledge=[]), hint=True)
     print("自测通过")
     return 0
