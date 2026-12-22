@@ -10,7 +10,11 @@
 """
 import collections
 import json
+import os
 import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import check_pack  # noqa: E402
 
 NOTE_MAX = 600  # 2026-12-20 晚的版本起是 600 字，更早的版本是 200 字
 TEXT_MAX = 64
@@ -403,6 +407,17 @@ def check_storylets(world, pack, problems, hints, where):
                     here = None  # 走开以后，后面的结果不再按原来的地点核
 
 
+def check_whole(doc):
+    """查整本：格式，加上引擎读不进的写法。"""
+    problems, hints = check(doc)
+    problems, hints = collections.defaultdict(list, problems), collections.defaultdict(list, hints)
+    for where, what, how in check_pack.check(doc):
+        if "冷却却是 0" not in what:  # check 已经提示过
+            problems["引擎读不进，或者读进去就没了"].append(f"{where}：{what}。怎么改：{how}")
+    check_money(doc["package"]["starting_config"], World(doc).patches, hints)
+    return dict(problems), dict(hints)
+
+
 def check(doc):
     problems, hints = collections.defaultdict(list), collections.defaultdict(list)
     cfg = doc["package"]["starting_config"]
@@ -425,6 +440,19 @@ def check(doc):
             check_storylets(world, patch["storylets"], problems, hints, f"开局 {i + 1}：")
             check_size(patch["storylets"], hints, f"开局 {i + 1}：")
     return {k: v for k, v in problems.items() if v}, dict(hints)
+
+
+def check_money(cfg, patches, hints):
+    """玩家开局买不起的东西。贵的东西本来就要攒钱，所以只提示。"""
+    held = collections.Counter()
+    for c in [cfg, *patches]:
+        for row in rows(c.get("balances")):
+            if isinstance(row, list) and len(row) > 2 and row[0] == "player" and is_num(row[2]):
+                held[row[1]] = max(held[row[1]], row[2])
+    for offer in rows(cfg.get("offers")):
+        if isinstance(offer, dict) and offer.get("payer_id") == "player" and is_num(offer.get("amount")):
+            if offer["amount"] > held[offer.get("currency")]:
+                hints["玩家开局的钱不够买"].append(f"{offer.get('offer_id')}：要 {offer['amount']} {offer.get('currency')}，玩家最多有 {held[offer.get('currency')]}")
 
 
 def show(title, table):
@@ -544,6 +572,22 @@ def selftest():
         c["storylets"]["storylets"][0]["choices"] = [dict(one, id=f"leave{n}", requires=[long]) for n in range(CHOICES_MAX + 1)]
     for group in ("一件奇遇太大", "挪到 preconditions", "抄了很多遍"):
         broken(group, many, hint=True)
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "templates", "青石渡.spworld.json"), encoding="utf-8") as f:
+        text = f.read()
+    assert check_whole(json.loads(text)) == ({}, {})
+    for cut in ("kind", "title", "roles", "clock"):  # 漏写一项，必须报“问题”
+        doc = json.loads(text)
+        cfg = doc["package"]["starting_config"]
+        one = cfg["storylets"]["storylets"][0]
+        if cut == "kind":
+            del one["choices"][0]["kind"]
+        elif cut == "title":
+            del one["reveals"][0]["title"]
+        elif cut == "roles":
+            one["roles"] = ["aheng"]
+        else:
+            cfg["clock_start"] = 21
+        assert check_whole(doc)[0], cut
     print("自测通过")
     return 0
 
@@ -563,7 +607,7 @@ def main(argv):
     except (OSError, ValueError, KeyError, TypeError) as e:
         print(f"读不了：{type(e).__name__} {e}")
         return 2
-    problems, hints = check(doc)
+    problems, hints = check_whole(doc)
     show("问题", problems)
     show("提示", hints)
     return 1 if problems else 0

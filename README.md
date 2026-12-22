@@ -37,7 +37,7 @@ Describe the world you imagine. Let AI assist with its construction. Enter the w
 
 Write, expand, upgrade and review a Tavern in Heaven scenario (a `.spworld.json` world package) and its worldbook.
 
-- **Two ways in:** start from nothing, or start from a SillyTavern worldbook or character card.
+- **Start small:** fill in one plain-text page and the tool adds ids, two-way roads and the status panel, then builds a playable scenario. Mistakes are reported by line, with how to fix them. Start at section 1 of [SKILL.md](tavern-in-heaven-script-authoring/SKILL.md); the example is [填空.txt](tavern-in-heaven-script-authoring/templates/填空.txt) (in Chinese).
 - **Truth and lore kept apart:** places, people, relations and states go in the package; the worldbook carries what the narrator should know.
 - **Worldbook craft:** depth injection, mutually exclusive groups, probability, sticky/cooldown/delay, secondary keys, recursion, timed constants, short forms, draw macros.
 - **Game state:** custom state bars, time-based states, organisations, items, NPC states.
@@ -48,7 +48,9 @@ Write, expand, upgrade and review a Tavern in Heaven scenario (a `.spworld.json`
 - **Pack size:** [why a script grows to tens of MB and crashes phones on import, and five ways to write it smaller](tavern-in-heaven-script-authoring/references/剧本体积.md) (Chinese reference). The format checker reports the same patterns.
 - **Runtime and narrative consistency:** [lessons from ten maintenance releases](tavern-in-heaven-script-authoring/references/运行语义与叙事一致性.md), including repeatable events, autonomous scheduling, actual settlement, knowledge injection, simulation isolation, and lightweight regression checks (Chinese reference).
 
-**How to use:** copy the folder into your agent's skills directory (for Claude Code: `~/.claude/skills/`). Then ask your agent to write or improve a scenario. The skill is written in Chinese; agents can use it in any language.
+**New here? Start with this:** open [SKILL.md](tavern-in-heaven-script-authoring/SKILL.md) and follow sections 1 to 4. You fill in one page, and [easy.py](tavern-in-heaven-script-authoring/scripts/easy.py) builds it into a playable scenario. You need Python 3.9 or later.
+
+**How to use:** to write with an AI agent, copy the folder into your agent's skills directory (for Claude Code: `~/.claude/skills/`). Then ask your agent to write or improve a scenario. The skill is written in Chinese; agents can use it in any language.
 
 ## Our philosophy
 

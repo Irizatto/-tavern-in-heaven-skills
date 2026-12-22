@@ -1,0 +1,254 @@
+{
+  "format": "spworld",
+  "format_version": 1,
+  "package": {
+    "manifest": {
+      "id": "qingshi-ferry",
+      "name": "青石渡",
+      "version": "1.0.0",
+      "creator": "你的名字",
+      "description": "雨天的小渡口，最后一班船酉时开。你手里只有半张船票。",
+      "tags": ["原创", "短篇"],
+      "compatibility_version": "1.0.0"
+    },
+    "locations": ["ferry", "teahouse", "warehouse"],
+    "required_capabilities": [
+      "movement",
+      "transfer",
+      "settle_offer",
+      "tell",
+      "inspect",
+      "wait",
+      "open_container",
+      "close_container",
+      "take",
+      "drop",
+      "opening-presets",
+      "opening-state-patches",
+      "travel-durations",
+      "storylet"
+    ],
+    "actor_refs": ["aheng", "laowei"],
+    "knowledge_refs": ["qingshi-ferry-lore"],
+    "starting_config": {
+      "clock_start": "16:00",
+      "places": ["ferry", "teahouse", "warehouse"],
+      "edges": [["ferry", "teahouse"], ["teahouse", "ferry"], ["ferry", "warehouse"], ["warehouse", "ferry"]],
+      "travel_durations": [["ferry", "teahouse", 1], ["teahouse", "ferry", 1], ["ferry", "warehouse", 1], ["warehouse", "ferry", 1]],
+      "actors": [["player", "ferry"], ["aheng", "ferry"], ["laowei", "teahouse"]],
+      "labels": {
+        "ferry": "青石渡口",
+        "teahouse": "老魏茶棚",
+        "warehouse": "旧货栈",
+        "player": "你",
+        "aheng": "阿蘅",
+        "laowei": "老魏",
+        "half_ticket": "半张船票",
+        "storm_lamp": "避风灯",
+        "copper": "铜钱"
+      },
+      "inventories": [["player", "half_ticket", 1], ["laowei", "storm_lamp", 10]],
+      "balances": [["player", "copper", 30], ["laowei", "copper", 200], ["aheng", "copper", 80]],
+      "offers": [
+        {
+          "offer_id": "buy_storm_lamp",
+          "issuer_id": "laowei",
+          "counterparty_id": "player",
+          "payer_id": "player",
+          "payee_id": "laowei",
+          "amount": 10,
+          "currency": "copper",
+          "item": {"item_id": "storm_lamp", "from_actor_id": "laowei", "to_actor_id": "player", "quantity": 1}
+        }
+      ],
+      "facts": [["last_boat", "最后一班船酉时开。"], ["half_ticket_ok", "帮过阿蘅的人，拿半张票也能上船。"], ["warehouse_light", "旧货栈锁了三年，昨天夜里却有灯光。"]],
+      "knowledge": [
+        ["player", "last_boat"],
+        ["aheng", "last_boat"],
+        ["aheng", "half_ticket_ok"],
+        ["laowei", "last_boat"],
+        ["laowei", "warehouse_light"]
+      ],
+      "relationships": [
+        {"a": "aheng", "b": "player", "trust": 10, "suspicion": 15},
+        {"a": "player", "b": "aheng", "trust": 5},
+        {"a": "laowei", "b": "player", "trust": 20, "affection": 10},
+        {"a": "player", "b": "laowei", "trust": 10}
+      ],
+      "state_schema": {
+        "schema_version": 1,
+        "states": [
+          {
+            "id": "cold",
+            "namespace": "world",
+            "scope_kind": "actor",
+            "value_type": {"kind": "integer", "min": 0, "max": 10},
+            "default_value": {"type": "integer", "value": 2},
+            "min": {"type": "integer", "value": 0},
+            "max": {"type": "integer", "value": 10},
+            "visibility": "public",
+            "display": {"label": "受寒", "mode": {"mode": "exact"}},
+            "changes_when": {"up": "淋雨走一趟 +1、掉进水里 +4", "down": "喝一碗热茶 -1、烤火换干衣 -3"}
+          },
+          {
+            "id": "water_level",
+            "namespace": "world",
+            "scope_kind": "world",
+            "value_type": {"kind": "integer", "min": 0, "max": 10},
+            "default_value": {"type": "integer", "value": 4},
+            "min": {"type": "integer", "value": 0},
+            "max": {"type": "integer", "value": 10},
+            "visibility": "public",
+            "display": {"label": "水势", "mode": {"mode": "exact"}},
+            "changes_when": {"up": "大雨下一个时辰 +1、上游放水 +2", "down": "雨停一个时辰 -1"}
+          }
+        ]
+      },
+      "generic_state_init": [
+        {"scope": {"scope": "actor", "actor_id": "player"}, "state_id": "cold", "value": {"type": "integer", "value": 2}},
+        {"scope": {"scope": "world"}, "state_id": "water_level", "value": {"type": "integer", "value": 4}}
+      ],
+      "observatory": {
+        "pages": [
+          {
+            "id": "now",
+            "title": "渡口",
+            "blocks": [
+              {"type": "protagonist", "show": [{"state": "cold"}]},
+              {"type": "readings", "title": "江上", "style": "bars", "items": [{"state": "water_level", "of": "world"}]},
+              {"type": "relations", "title": "认识的人", "with": "known"},
+              {"type": "holdings", "title": "随身"},
+              {"type": "clues"}
+            ]
+          }
+        ]
+      },
+      "storylets": {
+        "id": "qingshi-ferry",
+        "autonomous_rules": [],
+        "storylets": [
+          {
+            "id": "tie_the_boat",
+            "title": "江上起风",
+            "summary": "风把船身推得直撞石阶，阿蘅一个人拉不住两根缆绳。",
+            "player_facing": true,
+            "once": true,
+            "location": {"fixed": "ferry"},
+            "preconditions": [{"cond": "player_at", "place": {"fixed": "ferry"}}, {"cond": "co_located", "a": "player", "b": {"fixed": "aheng"}}],
+            "choices": [
+              {
+                "id": "help",
+                "label": "帮阿蘅拴船",
+                "actor": "player",
+                "kind": "explicit",
+                "requires": [],
+                "resolves": true,
+                "hooks": [
+                  {"advance_time": {"actor": "player", "ticks": 1}},
+                  {"tell": {"speaker": {"fixed": "aheng"}, "audience": "player", "fact": "half_ticket_ok"}},
+                  {"change_feeling": {"from": {"fixed": "aheng"}, "to": "player", "dimension": "trust", "by": 15}}
+                ]
+              },
+              {
+                "id": "stay_dry",
+                "label": "站到屋檐下，不插手",
+                "actor": "player",
+                "kind": "explicit",
+                "requires": [],
+                "resolves": true,
+                "hooks": [{"advance_time": {"actor": "player", "ticks": 1}}]
+              }
+            ],
+            "reveals": [{"fact": "half_ticket_ok", "title": "半张票的规矩", "secret": false}]
+          }
+        ]
+      }
+    }
+  },
+  "actors": [
+    {
+      "id": "player",
+      "display_name": "你",
+      "starting_location": "ferry",
+      "records": {
+        "identity": "赶路的人，要在今天过河。姓名、来历由玩家自己定。",
+        "situation": "船票只剩半张，身上有三十文。",
+        "goals": "过河。为什么要过河，由玩家决定。",
+        "greeting": "雨下到傍晚，渡口的灯笼刚点上。最后一班船靠在石阶边，船娘阿蘅正把缆绳往桩上绕第三圈，水已经漫过了最下面一级台阶。\n\n你手里那张船票只剩下半张，另一半不知道丢在哪段山路上。\n\n阿蘅抬头看了你一眼，又看了看你手里的票：“半张？我这儿认票不认人。”她顿了一下，把另一根散开的缆绳踢到你脚边，“船酉时开。你要是闲着，先搭把手。”"
+      },
+      "knowledge_refs": [],
+      "tags": ["protagonist"]
+    },
+    {
+      "id": "aheng",
+      "display_name": "阿蘅",
+      "starting_location": "ferry",
+      "records": {"identity": "青石渡的船娘，二十六岁，接了父亲的船。话少，手快，说好的时辰从不拖。", "hook": "她从不问客人为什么过河，只记得每一个没有回来的人。", "tier": "core"},
+      "knowledge_refs": [],
+      "tags": []
+    },
+    {
+      "id": "laowei",
+      "display_name": "老魏",
+      "starting_location": "teahouse",
+      "records": {"identity": "渡口茶棚的掌柜，五十多岁，在这里坐了二十年。爱打听，也爱把打听来的事讲给人听。", "hook": "他柜台底下压着旧货栈的钥匙，从来没对人提过。", "tier": "supporting"},
+      "knowledge_refs": [],
+      "tags": []
+    }
+  ],
+  "knowledge_sources": [
+    {
+      "id": "qingshi-ferry-lore",
+      "name": "青石渡·世界书",
+      "enabled": true,
+      "owner_world_id": null,
+      "entries": [
+        {
+          "id": "tone",
+          "scope": "world_public",
+          "content": "青石渡是山路尽头的小渡口，没有神怪。这里的事都不大：一趟船、一碗茶、一笔旧账。人说话直接，帮忙要还，欠下的情也记得住。",
+          "activation": {"kind": "always"}
+        },
+        {
+          "id": "boat_rules",
+          "scope": "world_public",
+          "content": "渡船一天三班，末班酉时开，过了时辰要等第二天卯时。一张票二十文，阿蘅只认票。水势到八以上不开船，多少钱都不开。",
+          "activation": {"kind": "keyword", "keywords": ["渡船", "船票", "过河", "末班", "开船"]}
+        },
+        {
+          "id": "warehouse",
+          "scope": "world_public",
+          "content": "旧货栈在渡口下游，三年前货主连夜走了，欠着脚夫一季的工钱。门上是老式铜锁，窗板钉死，屋后的木板已经朽了。",
+          "activation": {"kind": "keyword", "keywords": ["货栈", "旧货栈", "货主", "铜锁"]}
+        },
+        {
+          "id": "teahouse_talk",
+          "scope": "world_public",
+          "content": "茶棚两文一碗热茶，续水不要钱。脚夫、货郎都在这里歇脚，渡口的消息半天就能传遍。老魏讲别人的事很大方，问到他自己就去添水。",
+          "activation": {"kind": "keyword", "keywords": ["茶棚", "老魏", "热茶", "打听"]}
+        }
+      ]
+    }
+  ],
+  "opening_presets": [
+    {
+      "id": "op_ferry",
+      "name": "渡口的半张票",
+      "summary": "你已经走到船边，船娘不认你手里的半张票。",
+      "default": true,
+      "opening_greeting": "雨下到傍晚，渡口的灯笼刚点上。最后一班船靠在石阶边，船娘阿蘅正把缆绳往桩上绕第三圈，水已经漫过了最下面一级台阶。\n\n你手里那张船票只剩下半张，另一半不知道丢在哪段山路上。\n\n阿蘅抬头看了你一眼，又看了看你手里的票：“半张？我这儿认票不认人。”她顿了一下，把另一根散开的缆绳踢到你脚边，“船酉时开。你要是闲着，先搭把手。”",
+      "starting_config_patch": {"actors": {"set": [["player", "ferry"]]}}
+    },
+    {
+      "id": "op_teahouse",
+      "name": "茶棚躲雨",
+      "summary": "离开船还有一会儿，先在茶棚里喝口热的。",
+      "opening_greeting": "茶棚的油布被风掀起一角，雨水顺着竹竿往下淌。掌柜老魏把你的茶碗往里挪了挪，又添了半碗热的。\n\n“不急，船要酉时才开。”他朝渡口那边努努嘴，“不过今天这水涨得不对。你要过河，趁早去跟阿蘅说一声。”\n\n你摸了摸怀里，船票还在，只是被雨泡得只剩下半张。柜台上摆着几盏避风灯，十文一盏。",
+      "starting_config_patch": {"actors": {"set": [["player", "teahouse"]]}}
+    }
+  ],
+  "agent_skills": [],
+  "generation_presets": [],
+  "quick_actions": [],
+  "text_rules": []
+}

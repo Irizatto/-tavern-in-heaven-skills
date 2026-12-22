@@ -24,7 +24,7 @@
 
 写、扩、升级、审 Tavern in Heaven 剧本（`.spworld.json` 世界包）和它的世界书。
 
-- **两条路：** 从零开始，或者从酒馆（SillyTavern）的世界书、角色卡开始。
+- **先做一本小的：** 填一页中文，工具补齐编号、来回的路、状态面板，合成一个能玩的剧本。写错了会告诉你第几行、怎么改。从 [SKILL.md](tavern-in-heaven-script-authoring/SKILL.md) 第 1 节开始，例子在 [填空.txt](tavern-in-heaven-script-authoring/templates/填空.txt)。
 - **真值和世界书分开放：** 地点、人物、关系、状态写进包里；世界书写叙事要知道的东西。
 - **世界书写法：** 深度注入、互斥组、概率、sticky/cooldown/delay、双键和条件词、二层递归、限时常驻、短形、抽取宏。
 - **游戏状态：** 自定义状态栏、随时间变的状态、组织、物品、NPC 的状态。
@@ -35,7 +35,9 @@
 - **剧本体积：** [剧本为什么会写成几十 MB、手机打不开，五种写胖的写法怎么改](tavern-in-heaven-script-authoring/references/剧本体积.md)，自查脚本也会报。
 - **运行语义与叙事一致性：** [玄墟 V1.6.1–V1.6.10 十轮维护经验](tavern-in-heaven-script-authoring/references/运行语义与叙事一致性.md)，覆盖事件生命周期、自主调度、真实结算、世界书注入、推演隔离及跨题材轻量回归。
 
-**用法：** 把整个文件夹复制到 AI 助手的 skills 目录（Claude Code 是 `~/.claude/skills/`），然后让它帮你写或改剧本。
+**新手先看这里：** 打开 [SKILL.md](tavern-in-heaven-script-authoring/SKILL.md)，照第 1 到第 4 节做。你填一页中文，[easy.py](tavern-in-heaven-script-authoring/scripts/easy.py) 把它合成能玩的剧本。要先装 Python 3.9 以上。
+
+**用法：** 用 AI 助手写，就把整个文件夹复制到 AI 助手的 skills 目录（Claude Code 是 `~/.claude/skills/`），然后让它帮你写或改剧本。
 
 ## 我们的创作理念
 
