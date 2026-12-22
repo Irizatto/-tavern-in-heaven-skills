@@ -16,6 +16,7 @@ NOTE_MAX = 600  # 2026-12-20 晚的版本起是 600 字，更早的版本是 200
 TEXT_MAX = 64
 # 体积：参考值，不是引擎的上限
 TABLE_MB = 8
+PIECES_MAX = 600_000
 STORYLET_KB = 50
 CHOICES_MAX = 40
 LONG_CONDITION = 500
@@ -291,6 +292,12 @@ def size(v):
     return len(json.dumps(v, ensure_ascii=False, separators=(",", ":")).encode("utf-8"))
 
 
+def pieces(v):
+    """拆开后有多少块：每个对象、列表、值各算一块。"""
+    inner = v.values() if isinstance(v, dict) else v if isinstance(v, list) else ()
+    return 1 + sum(map(pieces, inner))
+
+
 def check_size(pack, hints, where):
     """奇遇写得太大的几种写法。拆开以后占的内存大约是文件的十倍。"""
     defs = [s for s in pack.get("storylets") or [] if isinstance(s, dict)] if isinstance(pack, dict) else []
@@ -403,6 +410,9 @@ def check(doc):
         if key != "factions" and cfg.get(key) is not None and not isinstance(cfg[key], list):
             problems["表的写法"].append(f"{key}：要写成列表")
     world = World(doc)
+    whole = pieces(doc)
+    if whole > PIECES_MAX:
+        hints["整本拆开的块太多，占内存"].append(f"{whole / 10000:.0f} 万块，参考 {PIECES_MAX // 10000} 万以内")
     if cfg.get("map_layout") is not None:
         problems["地图（有一处就丢整张图）"] += check_map(cfg["map_layout"], world.places)
     if cfg.get("factions") is not None:
