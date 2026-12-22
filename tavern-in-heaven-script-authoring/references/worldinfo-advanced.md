@@ -76,7 +76,7 @@
 "rule": { "primary": ["开局"], "constant": true, "constant_until_message": 8 }
 ```
 
-前 8 轮常驻，之后改成按关键词触发。这类条目不进 L1 固定前缀（引擎只把没有 `constant_until_message`、也没有 `position: 4` 的常驻条目放进 L1）。
+写 8，第 1 到第 7 回合常驻，之后改成按关键词触发。这类条目不进 L1 固定前缀（引擎只把没有 `constant_until_message`、也没有 `position: 4` 的常驻条目放进 L1）。
 
 ## 例五：抽取宏
 
