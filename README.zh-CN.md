@@ -29,6 +29,7 @@
 - **世界书写法：** 深度注入、互斥组、概率、sticky/cooldown/delay、双键和条件词、二层递归、限时常驻、短形、抽取宏。
 - **游戏状态：** 自定义状态栏、随时间变的状态、组织、物品、NPC 的状态。
 - **75 种一流剧本设计：** 分 15 组，最后按题材给配方（`references/一流剧本设计矩阵.md`）。
+- **注入、召回与去重：** [怎么量、怎么查、怎么改，每种毛病都带前后数](tavern-in-heaven-script-authoring/references/注入召回与去重.md)。
 - **地图、势力、选项的格式：** [怎么写对、写错会怎样、怎么自查](tavern-in-heaven-script-authoring/references/地图势力与选项的格式.md)，附自查脚本 [check_format.py](tavern-in-heaven-script-authoring/scripts/check_format.py)。
 - **一个完整范例：** 大型修真剧本《九垓》是怎么搭的，每种设计都带数。
 - **运行语义与叙事一致性：** [玄墟 V1.6.1–V1.6.10 十轮维护经验](tavern-in-heaven-script-authoring/references/运行语义与叙事一致性.md)，覆盖事件生命周期、自主调度、真实结算、世界书注入、推演隔离及跨题材轻量回归。
