@@ -274,11 +274,11 @@ class Build:
         return [n for (k, n) in self.ids if k in ("地点", "人物", "设定") and len(n) > 1]
 
     def places(self):
-        spots = self.by["地点"]
+        spots = [p for p in self.by["地点"] if hasattr(p, "id")]
         if not spots:
             self.errors.add(1, "一个地点都没有", "至少写一段“== 地点 名字”，下面写这里什么样")
             return
-        self.cfg["places"] = [p.id for p in spots if hasattr(p, "id")]
+        self.cfg["places"] = [p.id for p in spots]
         roads = {}
         for p in spots:
             for key in ("通往", "单向通往"):
@@ -493,10 +493,11 @@ class Build:
             else:
                 m = re.fullmatch(r"(-?\d+)\s*[-~～—到至]+\s*(-?\d+)", p.keys.get("范围", "0-100"))
                 low, high = (int(m[1]), int(m[2])) if m else (0, 100)
+                begin = p.keys.get("开始", str(low))
                 if not m or low >= high:
                     self.errors.add(p.at["范围"], f"看不懂范围“{p.keys['范围']}”", "写成“0-100”")
-                begin = p.keys.get("开始", str(low))
-                if not re.fullmatch(r"-?\d+", begin) or not low <= int(begin) <= high:
+                    begin = str(low)
+                elif not re.fullmatch(r"-?\d+", begin) or not low <= int(begin) <= high:
                     self.errors.add(p.at["开始"], f"开始的数“{begin}”不在 {low} 到 {high} 之间", "改成范围里的一个整数；要写文字，就用“选项: 平静、起疑、戒备”")
                     begin = str(low)
                 first = {"type": "integer", "value": int(begin)}
@@ -676,7 +677,7 @@ class Build:
                                            "state": state, "op": op, "value": value if values else int(value)}})
             return
         for word in FEEL:
-            if name.endswith(word) and word != "戒心" and value.isdigit() and op != "set":
+            if name.endswith(word) and word != "戒心" and re.fullmatch(r"\d+", value) and op != "set":
                 person = name[: -len(word)].strip().rstrip("的")
                 if w := self.find("人物", person, line):
                     hooks.append({"change_feeling": {"from": {"fixed": w}, "to": "player", "dimension": FEEL[word], "by": int(value) * (1 if op == "add" else -1)}})

@@ -7,7 +7,7 @@ description: Tavern in Heaven 剧本 SKILL：写、扩、升级、审 Tavern in 
 
 这一页就够写出一本能玩的剧本。先照这一页做完、玩起来，再按第 6 节去看深的写法。
 
-**给帮忙的 AI：** 先问用户第 1 节的五个问题，一次问完；用户没想好的，你给一个建议，不要停下来等。然后照第 2 到第 4 节做完，把文件交给用户。写小剧本时只读这一页和 `templates/填空.txt`。用户要的东西这一页没有，才去读第 6 节里对应的那一篇。
+**给帮忙的 AI：** 用户已经给了故事或稿子，就照 `references/AI出稿.md` 做：他只写故事，编号、道路、面板、开局由你补齐，交给他成品。他还没有故事，先问用户第 1 节的五个问题，一次问完；用户没想好的，你给一个建议，不要停下来等。然后照第 2 到第 4 节做完，把文件交给用户。写小剧本时只读这一页、`references/AI出稿.md`、`references/源稿写法.md` 和 `templates/填空.txt`；不能运行 Python，再读 `references/手写成品.md`。用户要的东西这一页没有，才去读第 6 节里对应的那一篇。
 
 ## 1. 先想好五件事
 
@@ -102,7 +102,7 @@ python -I scripts/easy.py build 我的剧本.txt
 
 写对了，得到 `我的剧本.spworld.json`，并列出替你补了什么。不满意的，自己写一行，工具就不补了。
 
-没有 Python 的，照 `references/手写成品.md`，复制一份样例直接改。
+没有 Python 的，把稿子交给装了这个 SKILL 的 AI，它照 `references/AI出稿.md` 出成品。想自己动手，照 `references/手写成品.md`，复制一份样例直接改。
 
 ## 4. 玩一遍
 
@@ -129,6 +129,7 @@ python -I scripts/easy.py build 我的剧本.txt
 
 | 想做什么 | 看哪一篇 |
 |---|---|
+| 只写故事，剩下的让 AI 出稿 | `references/AI出稿.md` |
 | 源稿里还能写什么：日程、秘密、结局、可再来的事件 | `references/源稿写法.md` |
 | 源稿写不了的，直接改成品文件；没有 Python | `references/手写成品.md` |
 | 每一块的完整写法：状态、面板、交易、容器、奇遇、结局、秘密 | `references/从零开始.md` |
