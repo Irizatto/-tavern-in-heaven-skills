@@ -1,4 +1,4 @@
-"""剧本格式自查：地图、势力、选项。只读文件，不联网，不改文件。只用 Python 标准库。
+"""剧本格式自查：地图、势力、选项，加上奇遇的体积。只读文件，不联网，不改文件。只用 Python 标准库。
 
 用法：
   python -I check_format.py 剧本.spworld.json
@@ -6,7 +6,7 @@
 
 “问题”要改。“提示”要人看一眼，不一定错。
 退出码：0 没有问题；1 有问题；2 文件读不了。
-规则的说明见 references/地图势力与选项的格式.md。
+规则的说明见 references/地图势力与选项的格式.md；体积见 references/剧本体积.md。
 """
 import collections
 import json
@@ -14,6 +14,13 @@ import sys
 
 NOTE_MAX = 600  # 2026-12-20 晚的版本起是 600 字，更早的版本是 200 字
 TEXT_MAX = 64
+# 体积：参考值，不是引擎的上限
+TABLE_MB = 8
+STORYLET_KB = 50
+CHOICES_MAX = 40
+LONG_CONDITION = 500
+COPIES = 10
+SHARED_BYTES = 20_000
 ICONS = set("city ward site sect market mountain water cave ferry forest pass palace inn shrine building".split())
 LISTS = ("factions", "state_fields", "facts", "knowledge", "actors", "places", "edges")
 
@@ -280,6 +287,36 @@ def gains(hook):
     return out
 
 
+def size(v):
+    return len(json.dumps(v, ensure_ascii=False, separators=(",", ":")).encode("utf-8"))
+
+
+def check_size(pack, hints, where):
+    """奇遇写得太大的几种写法。拆开以后占的内存大约是文件的十倍。"""
+    defs = [s for s in pack.get("storylets") or [] if isinstance(s, dict)] if isinstance(pack, dict) else []
+    total, copies, first = 0, collections.Counter(), {}
+    for s in defs:
+        sid, bytes_ = f"{where}{s.get('id')}", size(s)
+        total += bytes_
+        choices = [c for c in s.get("choices") or [] if isinstance(c, dict)]
+        if bytes_ > STORYLET_KB * 1000 or len(choices) > CHOICES_MAX:
+            hints["一件奇遇太大，或选项太多"].append(f"{sid}：{bytes_ // 1000} KB，{len(choices)} 个选项")
+        lists = [s.get("preconditions")] + [c.get("requires") for c in choices]
+        texts = [[json.dumps(q, ensure_ascii=False, sort_keys=True, separators=(",", ":")) for q in one] if isinstance(one, list) else [] for one in lists]
+        for text in (t for one in texts for t in one if len(t) > LONG_CONDITION):
+            copies[text] += 1
+            first.setdefault(text, sid)
+        if len(choices) > 1:
+            shared = sum(len(t.encode("utf-8")) for t in set(texts[1]).intersection(*texts[2:])) * (len(choices) - 1)
+            if shared > SHARED_BYTES:
+                hints["每个选项都写了同一条要求，可以挪到 preconditions"].append(f"{sid}：多写了 {shared // 1000} KB")
+    for text, n in sorted(copies.items(), key=lambda kv: -len(kv[0]) * kv[1]):
+        if n >= COPIES:
+            hints["同一条长条件抄了很多遍，可以记成一个状态"].append(f"{len(text)} 字，{n} 遍，第一处在 {first[text]}")
+    if total > TABLE_MB * 1_000_000:
+        hints["奇遇表太大，手机可能打不开"].append(f"{where}{total / 1e6:.1f} MB，{len(defs)} 件")
+
+
 def check_storylets(world, pack, problems, hints, where):
     if not isinstance(pack, dict) or not isinstance(pack.get("storylets"), list):
         problems["选项写法"].append(f"{where}storylets：要写成 {{\"id\": …, \"storylets\": [...], \"autonomous_rules\": []}}")
@@ -372,9 +409,11 @@ def check(doc):
         problems["势力"] += check_factions(cfg["factions"])
     if cfg.get("storylets") is not None:
         check_storylets(world, cfg["storylets"], problems, hints, "")
+        check_size(cfg["storylets"], hints, "")
     for i, patch in enumerate(world.patches):
         if patch.get("storylets") is not None:
             check_storylets(world, patch["storylets"], problems, hints, f"开局 {i + 1}：")
+            check_size(patch["storylets"], hints, f"开局 {i + 1}：")
     return {k: v for k, v in problems.items() if v}, dict(hints)
 
 
@@ -488,6 +527,13 @@ def selftest():
     broken("排在第一个结果", lambda c: c["storylets"]["storylets"][0]["choices"][0]["hooks"].insert(
         0, {"learn_skill": {"who": "player", "skill": "打绳结", "level": "入门"}}), hint=True)
     broken("说话的人", lambda c: c.update(knowledge=[]), hint=True)
+    long = {"cond": "any", "of": [{"cond": "state_field_cmp", "actor": "player", "key": "ferry.favor", "op": "gte", "value": n} for n in range(30)]}
+
+    def many(c):
+        one = c["storylets"]["storylets"][0]["choices"][1]
+        c["storylets"]["storylets"][0]["choices"] = [dict(one, id=f"leave{n}", requires=[long]) for n in range(CHOICES_MAX + 1)]
+    for group in ("一件奇遇太大", "挪到 preconditions", "抄了很多遍"):
+        broken(group, many, hint=True)
     print("自测通过")
     return 0
 

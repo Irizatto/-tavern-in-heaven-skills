@@ -45,6 +45,7 @@ Write, expand, upgrade and review a Tavern in Heaven scenario (a `.spworld.json`
 - **Injection, recall and dedupe:** [what to measure, how to diagnose, how to fix, with before/after numbers](tavern-in-heaven-script-authoring/references/注入召回与去重.md) (Chinese reference).
 - **Map, faction and choice formats:** [how to write them, what breaks, how to check](tavern-in-heaven-script-authoring/references/地图势力与选项的格式.md) (Chinese reference), with a checker script, [check_format.py](tavern-in-heaven-script-authoring/scripts/check_format.py).
 - **A worked example:** how the large cultivation scenario 九垓 is built, with numbers.
+- **Pack size:** [why a script grows to tens of MB and crashes phones on import, and five ways to write it smaller](tavern-in-heaven-script-authoring/references/剧本体积.md) (Chinese reference). The format checker reports the same patterns.
 - **Runtime and narrative consistency:** [lessons from ten maintenance releases](tavern-in-heaven-script-authoring/references/运行语义与叙事一致性.md), including repeatable events, autonomous scheduling, actual settlement, knowledge injection, simulation isolation, and lightweight regression checks (Chinese reference).
 
 **How to use:** copy the folder into your agent's skills directory (for Claude Code: `~/.claude/skills/`). Then ask your agent to write or improve a scenario. The skill is written in Chinese; agents can use it in any language.
