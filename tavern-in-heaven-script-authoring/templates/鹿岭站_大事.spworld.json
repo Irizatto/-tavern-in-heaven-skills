@@ -1,0 +1,1576 @@
+{
+ "format": "spworld",
+ "format_version": 1,
+ "package": {
+  "manifest": {
+   "id": "luling-station-events",
+   "name": "鹿岭站（大事样例）",
+   "version": "1.0.0",
+   "creator": "未署名",
+   "description": "冬夜的山里小站，一天只有一趟车。你来替班，老站长今晚值最后一班，候车室里有个女孩在等一趟三年前就停了的车。",
+   "tags": [],
+   "compatibility_version": "1.0.0"
+  },
+  "locations": [
+   "place_339ed3a7",
+   "place_590e28e1",
+   "place_95f8da2b"
+  ],
+  "required_capabilities": [
+   "movement",
+   "transfer",
+   "settle_offer",
+   "tell",
+   "inspect",
+   "wait",
+   "open_container",
+   "close_container",
+   "take",
+   "drop",
+   "opening-presets",
+   "opening-state-patches",
+   "travel-durations",
+   "storylet",
+   "storylet-autonomy"
+  ],
+  "actor_refs": [
+   "npc_3f828c0f",
+   "npc_7fd75cfe"
+  ],
+  "knowledge_refs": [
+   "book"
+  ],
+  "starting_config": {
+   "labels": {
+    "player": "你",
+    "place_339ed3a7": "候车室",
+    "place_590e28e1": "站台",
+    "place_95f8da2b": "道班房",
+    "npc_3f828c0f": "老秦",
+    "npc_7fd75cfe": "小满",
+    "coin_622f3c5a": "元",
+    "item_950df874": "信号灯",
+    "item_5970b24c": "道班房钥匙",
+    "item_462b76d1": "铁皮盒子",
+    "item_73a7080b": "行车日志"
+   },
+   "currency_ids": [
+    "coin_622f3c5a"
+   ],
+   "places": [
+    "place_339ed3a7",
+    "place_590e28e1",
+    "place_95f8da2b"
+   ],
+   "edges": [
+    [
+     "place_339ed3a7",
+     "place_590e28e1"
+    ],
+    [
+     "place_590e28e1",
+     "place_339ed3a7"
+    ],
+    [
+     "place_590e28e1",
+     "place_95f8da2b"
+    ],
+    [
+     "place_95f8da2b",
+     "place_590e28e1"
+    ]
+   ],
+   "travel_durations": [
+    [
+     "place_339ed3a7",
+     "place_590e28e1",
+     1
+    ],
+    [
+     "place_590e28e1",
+     "place_339ed3a7",
+     1
+    ],
+    [
+     "place_590e28e1",
+     "place_95f8da2b",
+     1
+    ],
+    [
+     "place_95f8da2b",
+     "place_590e28e1",
+     1
+    ]
+   ],
+   "facts": [
+    [
+     "fact_834e88ad",
+     "小满每年这天都来。"
+    ],
+    [
+     "fact_e300505f",
+     "三年前是老秦亲手给那趟车打的发车信号，后来山体塌方，车没到下一站。"
+    ],
+    [
+     "f_ev_rock_1",
+     "你在弯道前头点着了自己的围巾。司机看见火光，车停在石头前面二十步。他跳下来，腿一软，坐在了雪地里。"
+    ],
+    [
+     "f_ev_rock_2",
+     "两个人数到第九下，石头翻下了路基，带走了半截枕木。车慢慢地压了过去，老秦的手一直在抖。"
+    ],
+    [
+     "f_ev_rock_3",
+     "电话那头的人问了两遍才听清。车停在了下一站，一车人在那边过夜。老秦看着被砸坏的门，说：“三年前，我没有想到这部电话。”"
+    ],
+    [
+     "f_ev_girl_1",
+     "她蹲在隧道中间，耳朵贴着铁轨：“我听见它了。”你把手也放上去，铁轨是冷的。她忽然抓住了你的袖子，没有再松开。"
+    ],
+    [
+     "f_ev_girl_2",
+     "过了半个钟头，两个人一起走回来，老秦把棉袄披在她身上。小满的眼睛肿着，问他：“那天的灯，是绿的吗？”老秦说：“是。”"
+    ],
+    [
+     "f_ev_girl_3",
+     "敲到第四十下，门口有了人影。小满站在雪里喊：“别敲了，我知道它不来了。”她说完就哭了，这是她三年里头一回哭。"
+    ],
+    [
+     "f_ev_light_1",
+     "你在半路上接住了他。他把背上的人往你怀里一放，自己倒在了雪里。两个人都活着。"
+    ],
+    [
+     "f_ev_light_2",
+     "他是朝着火光走进来的，眉毛上结着冰，进门头一句是：“我还以为这里没有人了。”"
+    ]
+   ],
+   "knowledge": [
+    [
+     "npc_3f828c0f",
+     "fact_834e88ad"
+    ],
+    [
+     "npc_7fd75cfe",
+     "fact_834e88ad"
+    ],
+    [
+     "npc_3f828c0f",
+     "fact_e300505f"
+    ]
+   ],
+   "actors": [
+    [
+     "player",
+     "place_339ed3a7"
+    ],
+    [
+     "npc_3f828c0f",
+     "place_339ed3a7"
+    ],
+    [
+     "npc_7fd75cfe",
+     "place_339ed3a7"
+    ]
+   ],
+   "inventories": [
+    [
+     "npc_3f828c0f",
+     "item_950df874",
+     1
+    ],
+    [
+     "npc_3f828c0f",
+     "item_5970b24c",
+     1
+    ],
+    [
+     "npc_7fd75cfe",
+     "item_462b76d1",
+     1
+    ]
+   ],
+   "relationships": [
+    {
+     "a": "npc_3f828c0f",
+     "b": "player",
+     "trust": 10
+    },
+    {
+     "a": "player",
+     "b": "npc_3f828c0f",
+     "trust": 10
+    }
+   ],
+   "schedules": [
+    {
+     "actor": "npc_3f828c0f",
+     "ticks_per_day": 96,
+     "windows": [
+      {
+       "start": 86,
+       "end": 88,
+       "activity": "接车",
+       "place": "place_590e28e1",
+       "priority": 1
+      }
+     ],
+     "fallback": "歇着"
+    }
+   ],
+   "autonomy": {
+    "enable_routine": true,
+    "enable_help": true,
+    "enable_steal": false,
+    "currency": "coin_622f3c5a"
+   },
+   "secrets": [
+    {
+     "id": "secret_3f828c0f",
+     "label": "老秦瞒着的事",
+     "content": "三年前是他亲手给那趟车打的发车信号，后来山体塌方，车没到下一站。",
+     "holders": [
+      {
+       "actor_id": "npc_3f828c0f",
+       "public_face": "看见小满就不说话了，只管擦他的信号灯。"
+      }
+     ]
+    }
+   ],
+   "generic_state_init": [
+    {
+     "scope": {
+      "scope": "actor",
+      "actor_id": "player"
+     },
+     "state_id": "state_0d584f12",
+     "value": {
+      "type": "integer",
+      "value": 2
+     }
+    },
+    {
+     "scope": {
+      "scope": "world"
+     },
+     "state_id": "state_e6d72b69",
+     "value": {
+      "type": "integer",
+      "value": 6
+     }
+    }
+   ],
+   "state_schema": {
+    "schema_version": 1,
+    "states": [
+     {
+      "id": "state_0d584f12",
+      "namespace": "world",
+      "scope_kind": "actor",
+      "visibility": "public",
+      "display": {
+       "label": "受冻",
+       "mode": {
+        "mode": "exact"
+       }
+      },
+      "value_type": {
+       "kind": "integer",
+       "min": 0,
+       "max": 10
+      },
+      "min": {
+       "type": "integer",
+       "value": 0
+      },
+      "max": {
+       "type": "integer",
+       "value": 10
+      },
+      "default_value": {
+       "type": "integer",
+       "value": 2
+      },
+      "changes_when": {
+       "up": "在站台上站一刻钟 +1、鞋袜被雪浸湿 +2",
+       "down": "在旺着的炉子边烤一刻钟 -2、喝一杯热水 -1"
+      }
+     },
+     {
+      "id": "state_e6d72b69",
+      "namespace": "world",
+      "scope_kind": "world",
+      "visibility": "public",
+      "display": {
+       "label": "炉火",
+       "mode": {
+        "mode": "exact"
+       }
+      },
+      "value_type": {
+       "kind": "integer",
+       "min": 0,
+       "max": 10
+      },
+      "min": {
+       "type": "integer",
+       "value": 0
+      },
+      "max": {
+       "type": "integer",
+       "value": 10
+      },
+      "default_value": {
+       "type": "integer",
+       "value": 6
+      },
+      "changes_when": {
+       "up": "添一铲煤 +3",
+       "down": "半个小时没人添煤 -1、候车室的门敞着一刻钟 -1"
+      }
+     }
+    ]
+   },
+   "storylets": {
+    "id": "events",
+    "storylets": [
+     {
+      "id": "event_ca1208e1",
+      "title": "长椅上的女孩",
+      "summary": "小满抱着铁皮盒子坐在长椅上，隔一会儿就抬头看一眼墙上的钟。",
+      "player_facing": true,
+      "once": false,
+      "preconditions": [
+       {
+        "cond": "player_at",
+        "place": {
+         "fixed": "place_339ed3a7"
+        }
+       },
+       {
+        "cond": "co_located",
+        "a": "player",
+        "b": {
+         "fixed": "npc_7fd75cfe"
+        }
+       },
+       {
+        "cond": "fact_unknown",
+        "actor": "player",
+        "fact": "fact_834e88ad"
+       }
+      ],
+      "choices": [
+       {
+        "id": "c1",
+        "label": "问她等的是哪一趟车",
+        "actor": "player",
+        "kind": "explicit",
+        "requires": [],
+        "hooks": [
+         {
+          "advance_time": {
+           "actor": "player",
+           "ticks": 1
+          }
+         },
+         {
+          "tell": {
+           "speaker": {
+            "fixed": "npc_7fd75cfe"
+           },
+           "audience": "player",
+           "fact": "fact_834e88ad"
+          }
+         },
+         {
+          "change_feeling": {
+           "from": {
+            "fixed": "npc_7fd75cfe"
+           },
+           "to": "player",
+           "dimension": "trust",
+           "by": 5
+          }
+         }
+        ],
+        "resolves": true
+       },
+       {
+        "id": "c2",
+        "label": "倒一杯热水给她，陪她坐一会儿",
+        "actor": "player",
+        "kind": "explicit",
+        "requires": [],
+        "hooks": [
+         {
+          "advance_time": {
+           "actor": "player",
+           "ticks": 1
+          }
+         },
+         {
+          "change_feeling": {
+           "from": {
+            "fixed": "npc_7fd75cfe"
+           },
+           "to": "player",
+           "dimension": "affection",
+           "by": 10
+          }
+         }
+        ],
+        "resolves": true
+       }
+      ],
+      "reveals": [
+       {
+        "fact": "fact_834e88ad",
+        "title": "长椅上的女孩",
+        "secret": false
+       }
+      ],
+      "cooldown_ticks": 2,
+      "location": {
+       "fixed": "place_339ed3a7"
+      },
+      "tags": [
+       "size:small"
+      ]
+     },
+     {
+      "id": "event_d8a7e593",
+      "title": "擦不完的信号灯",
+      "summary": "老秦背对着长椅，把那盏信号灯擦了一遍又一遍。灯早就亮得能照见人了。",
+      "player_facing": true,
+      "once": false,
+      "preconditions": [
+       {
+        "cond": "player_at",
+        "place": {
+         "fixed": "place_339ed3a7"
+        }
+       },
+       {
+        "cond": "co_located",
+        "a": "player",
+        "b": {
+         "fixed": "npc_3f828c0f"
+        }
+       },
+       {
+        "cond": "fact_unknown",
+        "actor": "player",
+        "fact": "fact_e300505f"
+       }
+      ],
+      "choices": [
+       {
+        "id": "c1",
+        "label": "向他要道班房的钥匙",
+        "actor": "player",
+        "kind": "explicit",
+        "requires": [
+         {
+          "cond": "item_held_by",
+          "item": "item_5970b24c",
+          "holder": {
+           "fixed": "npc_3f828c0f"
+          }
+         }
+        ],
+        "hooks": [
+         {
+          "give_item": {
+           "from": {
+            "fixed": "npc_3f828c0f"
+           },
+           "to": "player",
+           "item": "item_5970b24c",
+           "quantity": 1
+          }
+         },
+         {
+          "advance_time": {
+           "actor": "player",
+           "ticks": 1
+          }
+         }
+        ],
+        "resolves": true
+       },
+       {
+        "id": "c2",
+        "label": "接过布，陪他擦灯，什么也不问",
+        "actor": "player",
+        "kind": "explicit",
+        "requires": [],
+        "hooks": [
+         {
+          "advance_time": {
+           "actor": "player",
+           "ticks": 1
+          }
+         },
+         {
+          "change_feeling": {
+           "from": {
+            "fixed": "npc_3f828c0f"
+           },
+           "to": "player",
+           "dimension": "trust",
+           "by": 10
+          }
+         }
+        ],
+        "resolves": true
+       }
+      ],
+      "reveals": [],
+      "cooldown_ticks": 2,
+      "location": {
+       "fixed": "place_339ed3a7"
+      },
+      "tags": [
+       "size:small"
+      ]
+     },
+     {
+      "id": "event_ee9817a7",
+      "title": "当年的行车日志",
+      "summary": "锁开了。架子上一排行车日志，三年前那一本也在里面。",
+      "player_facing": true,
+      "once": false,
+      "preconditions": [
+       {
+        "cond": "player_at",
+        "place": {
+         "fixed": "place_95f8da2b"
+        }
+       },
+       {
+        "cond": "fact_unknown",
+        "actor": "player",
+        "fact": "fact_e300505f"
+       },
+       {
+        "cond": "item_held_by",
+        "item": "item_5970b24c",
+        "holder": "player"
+       }
+      ],
+      "choices": [
+       {
+        "id": "c1",
+        "label": "翻到那一天，把日志带上",
+        "actor": "player",
+        "kind": "explicit",
+        "requires": [],
+        "hooks": [
+         {
+          "advance_time": {
+           "actor": "player",
+           "ticks": 1
+          }
+         },
+         {
+          "learn_fact": {
+           "who": "player",
+           "fact": "fact_e300505f"
+          }
+         },
+         {
+          "grant_item": {
+           "to": "player",
+           "item": "item_73a7080b",
+           "quantity": 1
+          }
+         }
+        ],
+        "resolves": true
+       },
+       {
+        "id": "c2",
+        "label": "不翻，把门重新锁好",
+        "actor": "player",
+        "kind": "explicit",
+        "requires": [],
+        "hooks": [
+         {
+          "advance_time": {
+           "actor": "player",
+           "ticks": 1
+          }
+         }
+        ],
+        "resolves": true
+       }
+      ],
+      "reveals": [
+       {
+        "fact": "fact_e300505f",
+        "title": "当年的行车日志",
+        "secret": false
+       }
+      ],
+      "cooldown_ticks": 2,
+      "location": {
+       "fixed": "place_95f8da2b"
+      }
+     },
+     {
+      "id": "event_2aca05cd",
+      "title": "日志放在灯旁边",
+      "summary": "日志在你手里。老秦看见了封面上的年份，擦灯的手停了下来。",
+      "player_facing": true,
+      "once": false,
+      "preconditions": [
+       {
+        "cond": "player_at",
+        "place": {
+         "fixed": "place_339ed3a7"
+        }
+       },
+       {
+        "cond": "co_located",
+        "a": "player",
+        "b": {
+         "fixed": "npc_3f828c0f"
+        }
+       },
+       {
+        "cond": "item_held_by",
+        "item": "item_73a7080b",
+        "holder": "player"
+       }
+      ],
+      "choices": [
+       {
+        "id": "c1",
+        "label": "把日志交给他，等他自己开口",
+        "actor": "player",
+        "kind": "explicit",
+        "requires": [
+         {
+          "cond": "item_held_by",
+          "item": "item_73a7080b",
+          "holder": "player"
+         }
+        ],
+        "hooks": [
+         {
+          "give_item": {
+           "from": "player",
+           "to": {
+            "fixed": "npc_3f828c0f"
+           },
+           "item": "item_73a7080b",
+           "quantity": 1
+          }
+         },
+         {
+          "advance_time": {
+           "actor": "player",
+           "ticks": 1
+          }
+         },
+         {
+          "change_feeling": {
+           "from": {
+            "fixed": "npc_3f828c0f"
+           },
+           "to": "player",
+           "dimension": "trust",
+           "by": 15
+          }
+         }
+        ],
+        "resolves": true
+       },
+       {
+        "id": "c2",
+        "label": "把日志收好，先不提",
+        "actor": "player",
+        "kind": "explicit",
+        "requires": [],
+        "hooks": [
+         {
+          "advance_time": {
+           "actor": "player",
+           "ticks": 1
+          }
+         }
+        ],
+        "resolves": true
+       }
+      ],
+      "reveals": [],
+      "cooldown_ticks": 4,
+      "location": {
+       "fixed": "place_339ed3a7"
+      },
+      "tags": [
+       "size:small"
+      ]
+     },
+     {
+      "id": "event_345ee42f",
+      "title": "九点四十的车",
+      "summary": "铁轨先响起来，然后山口亮起一点车灯。车只停三分钟，这是老秦最后一次在这里接车。",
+      "player_facing": true,
+      "once": true,
+      "preconditions": [
+       {
+        "cond": "player_at",
+        "place": {
+         "fixed": "place_590e28e1"
+        }
+       },
+       {
+        "cond": "co_located",
+        "a": "player",
+        "b": {
+         "fixed": "npc_3f828c0f"
+        }
+       },
+       {
+        "cond": "time_of_day",
+        "from": "21:30",
+        "to": "22:00"
+       }
+      ],
+      "choices": [
+       {
+        "id": "c1",
+        "label": "站到老秦身边，看他打完最后一次信号",
+        "actor": "player",
+        "kind": "explicit",
+        "requires": [],
+        "hooks": [
+         {
+          "advance_time": {
+           "actor": "player",
+           "ticks": 1
+          }
+         },
+         {
+          "change_feeling": {
+           "from": {
+            "fixed": "npc_3f828c0f"
+           },
+           "to": "player",
+           "dimension": "affection",
+           "by": 10
+          }
+         }
+        ],
+        "resolves": true
+       },
+       {
+        "id": "c2",
+        "label": "向他要过信号灯，这一次由你来打",
+        "actor": "player",
+        "kind": "explicit",
+        "requires": [
+         {
+          "cond": "item_held_by",
+          "item": "item_950df874",
+          "holder": {
+           "fixed": "npc_3f828c0f"
+          }
+         }
+        ],
+        "hooks": [
+         {
+          "give_item": {
+           "from": {
+            "fixed": "npc_3f828c0f"
+           },
+           "to": "player",
+           "item": "item_950df874",
+           "quantity": 1
+          }
+         },
+         {
+          "advance_time": {
+           "actor": "player",
+           "ticks": 1
+          }
+         },
+         {
+          "change_feeling": {
+           "from": {
+            "fixed": "npc_3f828c0f"
+           },
+           "to": "player",
+           "dimension": "trust",
+           "by": 10
+          }
+         }
+        ],
+        "resolves": true
+       }
+      ],
+      "reveals": [],
+      "location": {
+       "fixed": "place_590e28e1"
+      }
+     },
+     {
+      "id": "ev_rock",
+      "title": "石头压在铁轨上",
+      "summary": "老秦撞开门，帽子没了，棉袄上全是雪：“山上塌下来一块石头，有桌子大，压在轨上。九点四十的车一转弯就撞上，司机看不见。”他抓起信号灯，灯芯是湿的，点不着。",
+      "player_facing": true,
+      "once": true,
+      "cooldown_ticks": 0,
+      "priority": 90,
+      "tags": [
+       "size:big"
+      ],
+      "trigger_events": [
+       "turn.committed",
+       "actor.moved",
+       "time.advanced"
+      ],
+      "preconditions": [
+       {
+        "cond": "world_time_between",
+        "from_tick": 1,
+        "to_tick": 3
+       }
+      ],
+      "roles": {},
+      "beats": [
+       {
+        "id": "b1",
+        "kind": "player_choice",
+        "prompt_hint": "九点半是死线，过了就来不及拦。老秦是真急，三年前那趟车就是这么没的。先写他撞门进来，再写主角选的这一边，写完就往下走。"
+       }
+      ],
+      "choices": [
+       {
+        "id": "c1",
+        "label": "举着火把往弯道那头跑，把车拦下来",
+        "actor": "player",
+        "kind": "explicit",
+        "requires": [],
+        "hooks": [
+         {
+          "learn_fact": {
+           "who": "player",
+           "fact": "f_ev_rock_1"
+          }
+         },
+         {
+          "change_feeling": {
+           "from": {
+            "fixed": "npc_3f828c0f"
+           },
+           "to": "player",
+           "dimension": "trust",
+           "by": 15
+          }
+         },
+         {
+          "change_state": {
+           "of": {
+            "actor": "player"
+           },
+           "state": "state_0d584f12",
+           "op": "add",
+           "value": 3
+          }
+         },
+         {
+          "advance_time": {
+           "actor": "player",
+           "ticks": 2
+          }
+         }
+        ],
+        "resolves": true
+       },
+       {
+        "id": "c2",
+        "label": "叫上老秦，用撬棍把石头弄下去",
+        "actor": "player",
+        "kind": "explicit",
+        "requires": [],
+        "hooks": [
+         {
+          "learn_fact": {
+           "who": "player",
+           "fact": "f_ev_rock_2"
+          }
+         },
+         {
+          "change_feeling": {
+           "from": {
+            "fixed": "npc_3f828c0f"
+           },
+           "to": "player",
+           "dimension": "affection",
+           "by": 12
+          }
+         },
+         {
+          "change_state": {
+           "of": {
+            "actor": "player"
+           },
+           "state": "state_0d584f12",
+           "op": "add",
+           "value": 2
+          }
+         },
+         {
+          "advance_time": {
+           "actor": "player",
+           "ticks": 2
+          }
+         }
+        ],
+        "resolves": true
+       },
+       {
+        "id": "c3",
+        "label": "砸开道班房，摇电话让下一站扣车",
+        "actor": "player",
+        "kind": "explicit",
+        "requires": [],
+        "hooks": [
+         {
+          "learn_fact": {
+           "who": "player",
+           "fact": "f_ev_rock_3"
+          }
+         },
+         {
+          "change_feeling": {
+           "from": {
+            "fixed": "npc_3f828c0f"
+           },
+           "to": "player",
+           "dimension": "trust",
+           "by": 8
+          }
+         },
+         {
+          "advance_time": {
+           "actor": "player",
+           "ticks": 1
+          }
+         }
+        ],
+        "resolves": true
+       }
+      ],
+      "reveals": [],
+      "prompt_hint": "九点半是死线，过了就来不及拦。老秦是真急，三年前那趟车就是这么没的。先写他撞门进来，再写主角选的这一边，写完就往下走。"
+     },
+     {
+      "id": "ev_rock_miss",
+      "title": "没有人管",
+      "summary": "车在弯道上刹住了，车头撞歪了一边。没有死人，司机断了一条胳膊。老秦一句话也没有说。",
+      "player_facing": false,
+      "once": true,
+      "cooldown_ticks": 0,
+      "trigger_events": [
+       "time.advanced",
+       "turn.committed"
+      ],
+      "preconditions": [
+       {
+        "cond": "world_time_between",
+        "from_tick": 4,
+        "to_tick": 9000000000000000
+       },
+       {
+        "cond": "fact_unknown",
+        "actor": "player",
+        "fact": "f_ev_rock_1"
+       },
+       {
+        "cond": "fact_unknown",
+        "actor": "player",
+        "fact": "f_ev_rock_2"
+       },
+       {
+        "cond": "fact_unknown",
+        "actor": "player",
+        "fact": "f_ev_rock_3"
+       }
+      ],
+      "roles": {},
+      "beats": [
+       {
+        "id": "b1",
+        "kind": "npc_hook",
+        "prompt_hint": "车在弯道上刹住了，车头撞歪了一边。没有死人，司机断了一条胳膊。老秦一句话也没有说。"
+       }
+      ],
+      "choices": [
+       {
+        "id": "go",
+        "label": "车在弯道上刹住了，车头撞歪了一边。没",
+        "actor": {
+         "fixed": "npc_3f828c0f"
+        },
+        "kind": "explicit",
+        "requires": [],
+        "hooks": [
+         {
+          "change_feeling": {
+           "from": {
+            "fixed": "npc_3f828c0f"
+           },
+           "to": "player",
+           "dimension": "resentment",
+           "by": 15
+          }
+         }
+        ],
+        "resolves": true
+       }
+      ],
+      "reveals": []
+     },
+     {
+      "id": "ev_girl",
+      "title": "小满不见了",
+      "summary": "长椅是空的，铁皮盒子开着口丢在地上，里面有一张三年前的车票。通往站台的门在晃，雪地上一串小脚印，朝隧道里去了。",
+      "player_facing": true,
+      "once": true,
+      "cooldown_ticks": 0,
+      "priority": 90,
+      "tags": [
+       "size:big"
+      ],
+      "trigger_events": [
+       "turn.committed",
+       "actor.moved",
+       "time.advanced"
+      ],
+      "preconditions": [
+       {
+        "cond": "world_time_between",
+        "from_tick": 7,
+        "to_tick": 12
+       }
+      ],
+      "roles": {},
+      "beats": [
+       {
+        "id": "b1",
+        "kind": "player_choice",
+        "prompt_hint": "先看主角前面怎么处理的石头，老秦会提起。没有人管石头的话，司机这时正躺在候车室里。小满去隧道里找她爸爸坐的那趟车，半夜以前不找回来就会冻坏。"
+       }
+      ],
+      "choices": [
+       {
+        "id": "c1",
+        "label": "顺着脚印追进隧道",
+        "actor": "player",
+        "kind": "explicit",
+        "requires": [],
+        "hooks": [
+         {
+          "learn_fact": {
+           "who": "player",
+           "fact": "f_ev_girl_1"
+          }
+         },
+         {
+          "change_feeling": {
+           "from": {
+            "fixed": "npc_7fd75cfe"
+           },
+           "to": "player",
+           "dimension": "trust",
+           "by": 15
+          }
+         },
+         {
+          "change_state": {
+           "of": {
+            "actor": "player"
+           },
+           "state": "state_0d584f12",
+           "op": "add",
+           "value": 3
+          }
+         },
+         {
+          "advance_time": {
+           "actor": "player",
+           "ticks": 3
+          }
+         }
+        ],
+        "resolves": true
+       },
+       {
+        "id": "c2",
+        "label": "让老秦去追，他欠她一句话",
+        "actor": "player",
+        "kind": "explicit",
+        "requires": [],
+        "hooks": [
+         {
+          "learn_fact": {
+           "who": "player",
+           "fact": "f_ev_girl_2"
+          }
+         },
+         {
+          "change_feeling": {
+           "from": {
+            "fixed": "npc_7fd75cfe"
+           },
+           "to": "player",
+           "dimension": "affection",
+           "by": 8
+          }
+         },
+         {
+          "change_feeling": {
+           "from": {
+            "fixed": "npc_3f828c0f"
+           },
+           "to": "player",
+           "dimension": "trust",
+           "by": 10
+          }
+         },
+         {
+          "advance_time": {
+           "actor": "player",
+           "ticks": 2
+          }
+         }
+        ],
+        "resolves": true
+       },
+       {
+        "id": "c3",
+        "label": "打响信号钟，一下一下，敲到她回来",
+        "actor": "player",
+        "kind": "explicit",
+        "requires": [],
+        "hooks": [
+         {
+          "learn_fact": {
+           "who": "player",
+           "fact": "f_ev_girl_3"
+          }
+         },
+         {
+          "change_feeling": {
+           "from": {
+            "fixed": "npc_7fd75cfe"
+           },
+           "to": "player",
+           "dimension": "trust",
+           "by": 10
+          }
+         },
+         {
+          "change_state": {
+           "of": "world",
+           "state": "state_e6d72b69",
+           "op": "sub",
+           "value": 2
+          }
+         },
+         {
+          "advance_time": {
+           "actor": "player",
+           "ticks": 2
+          }
+         }
+        ],
+        "resolves": true
+       }
+      ],
+      "reveals": [],
+      "prompt_hint": "先看主角前面怎么处理的石头，老秦会提起。没有人管石头的话，司机这时正躺在候车室里。小满去隧道里找她爸爸坐的那趟车，半夜以前不找回来就会冻坏。"
+     },
+     {
+      "id": "ev_girl_miss",
+      "title": "没有人管",
+      "summary": "天亮以前，巡道的人在隧道里找到了小满。她的脚冻坏了，手里还攥着那张车票。",
+      "player_facing": false,
+      "once": true,
+      "cooldown_ticks": 0,
+      "trigger_events": [
+       "time.advanced",
+       "turn.committed"
+      ],
+      "preconditions": [
+       {
+        "cond": "world_time_between",
+        "from_tick": 13,
+        "to_tick": 9000000000000000
+       },
+       {
+        "cond": "fact_unknown",
+        "actor": "player",
+        "fact": "f_ev_girl_1"
+       },
+       {
+        "cond": "fact_unknown",
+        "actor": "player",
+        "fact": "f_ev_girl_2"
+       },
+       {
+        "cond": "fact_unknown",
+        "actor": "player",
+        "fact": "f_ev_girl_3"
+       }
+      ],
+      "roles": {},
+      "beats": [
+       {
+        "id": "b1",
+        "kind": "npc_hook",
+        "prompt_hint": "天亮以前，巡道的人在隧道里找到了小满。她的脚冻坏了，手里还攥着那张车票。"
+       }
+      ],
+      "choices": [
+       {
+        "id": "go",
+        "label": "天亮以前，巡道的人在隧道里找到了小满",
+        "actor": {
+         "fixed": "npc_3f828c0f"
+        },
+        "kind": "explicit",
+        "requires": [],
+        "hooks": [
+         {
+          "change_feeling": {
+           "from": {
+            "fixed": "npc_7fd75cfe"
+           },
+           "to": "player",
+           "dimension": "resentment",
+           "by": 20
+          }
+         }
+        ],
+        "resolves": true
+       }
+      ],
+      "reveals": []
+     },
+     {
+      "id": "ev_light",
+      "title": "山下来了一盏灯",
+      "summary": "半夜，山路上有一盏灯在晃，走两步，停一停。有人在喊，风把话吹断了，只听清一个字：“车”。",
+      "player_facing": true,
+      "once": false,
+      "cooldown_ticks": 96,
+      "priority": 90,
+      "tags": [
+       "size:big"
+      ],
+      "trigger_events": [
+       "turn.committed",
+       "actor.moved",
+       "time.advanced"
+      ],
+      "preconditions": [
+       {
+        "cond": "world_time_between",
+        "from_tick": 16,
+        "to_tick": 9000000000000000
+       }
+      ],
+      "roles": {},
+      "beats": [
+       {
+        "id": "b1",
+        "kind": "player_choice",
+        "prompt_hint": "来的人每次换一样：迷路的货车司机、抬着病人的一家人、下一站跑来报信的人。真有事，不是虚惊。地点就用眼下这个地方。"
+       }
+      ],
+      "choices": [
+       {
+        "id": "c1",
+        "label": "提着灯迎下去",
+        "actor": "player",
+        "kind": "explicit",
+        "requires": [],
+        "hooks": [
+         {
+          "learn_fact": {
+           "who": "player",
+           "fact": "f_ev_light_1"
+          }
+         },
+         {
+          "change_state": {
+           "of": {
+            "actor": "player"
+           },
+           "state": "state_0d584f12",
+           "op": "add",
+           "value": 2
+          }
+         },
+         {
+          "advance_time": {
+           "actor": "player",
+           "ticks": 2
+          }
+         }
+        ],
+        "resolves": true
+       },
+       {
+        "id": "c2",
+        "label": "把炉火烧旺，敞开门，让他看得见",
+        "actor": "player",
+        "kind": "explicit",
+        "requires": [],
+        "hooks": [
+         {
+          "learn_fact": {
+           "who": "player",
+           "fact": "f_ev_light_2"
+          }
+         },
+         {
+          "change_state": {
+           "of": "world",
+           "state": "state_e6d72b69",
+           "op": "sub",
+           "value": 2
+          }
+         },
+         {
+          "advance_time": {
+           "actor": "player",
+           "ticks": 1
+          }
+         }
+        ],
+        "resolves": true
+       }
+      ],
+      "reveals": [],
+      "prompt_hint": "来的人每次换一样：迷路的货车司机、抬着病人的一家人、下一站跑来报信的人。真有事，不是虚惊。地点就用眼下这个地方。"
+     }
+    ],
+    "autonomous_rules": [
+     {
+      "def_id": "ev_rock_miss",
+      "choice_id": "go"
+     },
+     {
+      "def_id": "ev_girl_miss",
+      "choice_id": "go"
+     }
+    ]
+   },
+   "clock_start": "20:30",
+   "observatory": {
+    "pages": [
+     {
+      "id": "now",
+      "title": "眼下",
+      "blocks": [
+       {
+        "type": "protagonist",
+        "show": [
+         {
+          "state": "state_0d584f12",
+          "of": "player"
+         }
+        ]
+       },
+       {
+        "type": "readings",
+        "title": "眼下的局势",
+        "style": "bars",
+        "items": [
+         {
+          "state": "state_e6d72b69",
+          "of": "world"
+         }
+        ]
+       },
+       {
+        "type": "clock"
+       },
+       {
+        "type": "place"
+       },
+       {
+        "type": "holdings",
+        "title": "随身的东西"
+       }
+      ]
+     },
+     {
+      "id": "people",
+      "title": "人和事",
+      "blocks": [
+       {
+        "type": "present"
+       },
+       {
+        "type": "relations",
+        "title": "认识的人",
+        "with": "known"
+       },
+       {
+        "type": "clues",
+        "title": "知道的事"
+       },
+       {
+        "type": "threads"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "actors": [
+  {
+   "id": "player",
+   "display_name": "你",
+   "starting_location": "place_339ed3a7",
+   "records": {
+    "identity": "来替班的夜班站务员。姓名、来历由玩家自己定。",
+    "goals": "把今晚的夜班顶下来，送走九点四十那趟车。",
+    "greeting": "炉子上的水壶响了，老秦头也不抬地说，“你来早了。”候车室的长椅上坐着一个抱铁盒的女孩，正抬头看着墙上的钟。"
+   }
+  },
+  {
+   "id": "npc_3f828c0f",
+   "display_name": "老秦",
+   "starting_location": "place_339ed3a7",
+   "records": {
+    "identity": "鹿岭站的老站长，明天就退休，今晚是他最后一班。",
+    "speaking_style": "话少，手上不停，说话时常常不抬头。",
+    "goals": "把最后一班安安稳稳值完。"
+   }
+  },
+  {
+   "id": "npc_7fd75cfe",
+   "display_name": "小满",
+   "starting_location": "place_339ed3a7",
+   "records": {
+    "identity": "候车室里的女孩，抱着个铁皮盒子，说在等她爸。",
+    "goals": "等到她爸坐的那趟车。"
+   }
+  }
+ ],
+ "knowledge_sources": [
+  {
+   "id": "book",
+   "name": "鹿岭站",
+   "entries": [
+    {
+     "id": "place_339ed3a7",
+     "scope": "world_public",
+     "content": "【候车室】一只炉子，一排长椅，墙上挂着钟和时刻表。门一开，冷风就跟着进来。",
+     "activation": {
+      "kind": "world_info",
+      "rule": {
+       "primary": [
+        "候车室",
+        "炉子",
+        "长椅",
+        "水壶"
+       ],
+       "sticky": 2
+      }
+     }
+    },
+    {
+     "id": "place_590e28e1",
+     "scope": "world_public",
+     "content": "【站台】露天的站台，积雪踩实了，很滑。往尽头走，灯照不到的地方是道班房。",
+     "activation": {
+      "kind": "world_info",
+      "rule": {
+       "primary": [
+        "站台",
+        "铁轨",
+        "信号"
+       ],
+       "sticky": 2
+      }
+     }
+    },
+    {
+     "id": "place_95f8da2b",
+     "scope": "world_public",
+     "content": "【道班房】站台尽头有个道班房，锁着，里面有当年的行车日志。钥匙在老秦身上，他肯给，这扇门才打得开。",
+     "activation": {
+      "kind": "world_info",
+      "rule": {
+       "primary": [
+        "道班房",
+        "行车日志",
+        "日志",
+        "钥匙"
+       ],
+       "sticky": 2
+      }
+     }
+    },
+    {
+     "id": "world",
+     "scope": "world_public",
+     "content": "冬天，山里一个小火车站，叫鹿岭站，一天只有一趟车，晚上九点四十到，停三分钟。老站长老秦明天就退休，今晚是他最后一班。\n这里没有神怪。人话少，心事都在手上的活里。",
+     "activation": {
+      "kind": "always"
+     }
+    },
+    {
+     "id": "lore_67c5a809",
+     "scope": "world_public",
+     "content": "【停了的那趟车】小满说在等她爸，可是时刻表上那趟车三年前就停了。今晚九点四十到的是另一趟，照常开。",
+     "activation": {
+      "kind": "world_info",
+      "rule": {
+       "primary": [
+        "停了的那趟车",
+        "时刻表",
+        "那趟车",
+        "停运",
+        "等她爸",
+        "等车"
+       ],
+       "sticky": 2
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "opening_presets": [
+  {
+   "id": "open_2b5980de",
+   "name": "最后一班",
+   "summary": "你来替班，早到了一个多钟头。",
+   "default": true,
+   "starting_config_patch": {
+    "actors": [
+     [
+      "player",
+      "place_339ed3a7"
+     ]
+    ],
+    "clock_start": "20:30",
+    "opening_greeting": "炉子上的水壶响了，老秦头也不抬地说，“你来早了。”候车室的长椅上坐着一个抱铁盒的女孩，正抬头看着墙上的钟。"
+   }
+  }
+ ],
+ "agent_skills": [],
+ "generation_presets": [],
+ "quick_actions": [],
+ "text_rules": []
+}

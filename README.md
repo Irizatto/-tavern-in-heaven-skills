@@ -44,6 +44,8 @@ Write, expand, upgrade and review a Tavern in Heaven scenario (a `.spworld.json`
 - **75 proven designs** in 15 groups, with recipes by genre (`references/一流剧本设计矩阵.md`).
 - **Injection, recall and dedupe:** [what to measure, how to diagnose, how to fix, with before/after numbers](tavern-in-heaven-script-authoring/references/注入召回与去重.md) (Chinese reference).
 - **Map, faction and choice formats:** [how to write them, what breaks, how to check](tavern-in-heaven-script-authoring/references/地图势力与选项的格式.md) (Chinese reference), with a checker script, [check_format.py](tavern-in-heaven-script-authoring/scripts/check_format.py).
+- **Big events and chores:** [why written events never show up, how to make big ones come to the player, how to cut chores, how to schedule by calendar, how to avoid stock phrases](tavern-in-heaven-script-authoring/references/大事和琐事.md), with a sample you can import.
+- **Spending less per turn:** [which parts are sent every turn, and how to keep states, people and always-on entries short](tavern-in-heaven-script-authoring/references/省额度.md).
 - **A worked example:** how the large cultivation scenario 九垓 is built, with numbers.
 - **Pack size:** [why a script grows to tens of MB and crashes phones on import, and five ways to write it smaller](tavern-in-heaven-script-authoring/references/剧本体积.md) (Chinese reference). The format checker reports the same patterns.
 - **Runtime and narrative consistency:** [lessons from ten maintenance releases](tavern-in-heaven-script-authoring/references/运行语义与叙事一致性.md), including repeatable events, autonomous scheduling, actual settlement, knowledge injection, simulation isolation, and lightweight regression checks (Chinese reference).
