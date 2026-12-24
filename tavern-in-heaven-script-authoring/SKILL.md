@@ -182,6 +182,7 @@ python -I scripts/check_engine_rules.py 我的剧本.spworld.json
 | 组织、职位、手机、地图、成长、定期大事 | `references/世界规则与变量.md` |
 | 某个字段引擎认不认、默认是什么、写错会怎样 | `references/引擎认什么.md` |
 | 地图、势力、奇遇写了却没生效 | `references/地图势力与选项的格式.md` |
+| 几个开局怎么不一样、头一天三件事、成年人内容怎么守住 | `references/开局怎么写.md` |
 | 大事自己上门、奇遇真的出现、去掉琐事、不写套话 | `references/大事和琐事.md` |
 | 给已有的剧本加地点、人物、奇遇，不改剧本；用 `scripts/check_mod.py` 自查 | `references/怎么写模组.md` |
 | 让玩家能一跳几天、几个月、很多年 | `references/跳过几天和很多年.md` |
