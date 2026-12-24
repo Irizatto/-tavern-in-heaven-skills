@@ -1,0 +1,1427 @@
+{
+ "format": "spworld",
+ "format_version": 1,
+ "package": {
+  "manifest": {
+   "id": "kiln-ten-years",
+   "name": "窑上十年（跳年份样例）",
+   "version": "1.0.0",
+   "creator": "未署名",
+   "description": "山里一座小窑厂。你来当学徒，一眨眼就是十年。",
+   "tags": [],
+   "compatibility_version": "1.0.0"
+  },
+  "locations": [
+   "yard",
+   "shop"
+  ],
+  "required_capabilities": [
+   "movement",
+   "transfer",
+   "settle_offer",
+   "tell",
+   "inspect",
+   "wait",
+   "open_container",
+   "close_container",
+   "take",
+   "drop",
+   "opening-presets",
+   "opening-state-patches",
+   "travel-durations",
+   "storylet",
+   "storylet-autonomy"
+  ],
+  "actor_refs": [
+   "fan",
+   "tuo"
+  ],
+  "knowledge_refs": [
+   "book"
+  ],
+  "starting_config": {
+   "labels": {
+    "player": "你",
+    "fan": "老范",
+    "tuo": "阿拓",
+    "yard": "窑场",
+    "shop": "作坊",
+    "wen": "文"
+   },
+   "currency_ids": [
+    "wen"
+   ],
+   "places": [
+    "yard",
+    "shop"
+   ],
+   "edges": [
+    [
+     "yard",
+     "shop"
+    ],
+    [
+     "shop",
+     "yard"
+    ]
+   ],
+   "travel_durations": [
+    [
+     "yard",
+     "shop",
+     1
+    ],
+    [
+     "shop",
+     "yard",
+     1
+    ]
+   ],
+   "clock_start": "08:00",
+   "actors": [
+    [
+     "player",
+     "shop"
+    ],
+    [
+     "fan",
+     "shop"
+    ],
+    [
+     "tuo",
+     "yard"
+    ]
+   ],
+   "balances": [
+    [
+     "player",
+     "wen",
+     300
+    ]
+   ],
+   "relationships": [
+    {
+     "a": "fan",
+     "b": "player",
+     "trust": 10
+    },
+    {
+     "a": "player",
+     "b": "fan",
+     "trust": 10
+    },
+    {
+     "a": "tuo",
+     "b": "player",
+     "affection": 10
+    },
+    {
+     "a": "player",
+     "b": "tuo",
+     "affection": 10
+    }
+   ],
+   "facts": [
+    [
+     "f_first_pot",
+     "你在老范面前拉出了第一只碗。"
+    ],
+    [
+     "f_flood_saved",
+     "那场山洪里，你和阿拓保住了他的头一窑。"
+    ],
+    [
+     "f_flood_left",
+     "那场山洪里，你背老范下了山，阿拓的窑没有保住。"
+    ],
+    [
+     "f_buyer_yes",
+     "窑厂接了省城三百只碗的单子。"
+    ],
+    [
+     "f_buyer_no",
+     "窑厂没有接省城的单子。"
+    ],
+    [
+     "f_key_mine",
+     "老范把窑厂的钥匙交给了你。"
+    ],
+    [
+     "f_key_tuo",
+     "你把窑厂的钥匙让给了阿拓。"
+    ]
+   ],
+   "knowledge": [],
+   "state_fields": [
+    {
+     "key": "resource.age",
+     "display_name": "年纪",
+     "kind": {
+      "kind": "gauge",
+      "min": 0,
+      "max": 150
+     },
+     "category": "attributes",
+     "visible": true,
+     "editable": true
+    },
+    {
+     "key": "resource.post",
+     "display_name": "在窑厂的位置",
+     "kind": {
+      "kind": "enum",
+      "values": [
+       "学徒",
+       "帮工",
+       "师傅",
+       "掌窑",
+       "歇手"
+      ]
+     },
+     "category": "attributes",
+     "visible": true,
+     "editable": true
+    },
+    {
+     "key": "resource.craft",
+     "display_name": "手艺",
+     "kind": {
+      "kind": "enum",
+      "values": [
+       "生手",
+       "会拉坯",
+       "会上釉",
+       "看得懂火",
+       "一窑不废"
+      ]
+     },
+     "category": "attributes",
+     "visible": true,
+     "editable": true
+    },
+    {
+     "key": "resource.craft_tier",
+     "display_name": "手艺第几层",
+     "kind": {
+      "kind": "gauge",
+      "min": 0,
+      "max": 4
+     },
+     "category": "attributes",
+     "visible": true,
+     "editable": true
+    }
+   ],
+   "state_init": [
+    {
+     "actor_id": "player",
+     "key": "resource.age",
+     "value": {
+      "gauge": 20
+     }
+    },
+    {
+     "actor_id": "player",
+     "key": "resource.post",
+     "value": {
+      "enum": "学徒"
+     }
+    },
+    {
+     "actor_id": "player",
+     "key": "resource.craft",
+     "value": {
+      "enum": "生手"
+     }
+    },
+    {
+     "actor_id": "player",
+     "key": "resource.craft_tier",
+     "value": {
+      "gauge": 0
+     }
+    },
+    {
+     "actor_id": "fan",
+     "key": "resource.age",
+     "value": {
+      "gauge": 58
+     }
+    },
+    {
+     "actor_id": "fan",
+     "key": "resource.post",
+     "value": {
+      "enum": "掌窑"
+     }
+    },
+    {
+     "actor_id": "fan",
+     "key": "resource.craft",
+     "value": {
+      "enum": "一窑不废"
+     }
+    },
+    {
+     "actor_id": "fan",
+     "key": "resource.craft_tier",
+     "value": {
+      "gauge": 4
+     }
+    },
+    {
+     "actor_id": "tuo",
+     "key": "resource.age",
+     "value": {
+      "gauge": 24
+     }
+    },
+    {
+     "actor_id": "tuo",
+     "key": "resource.post",
+     "value": {
+      "enum": "帮工"
+     }
+    },
+    {
+     "actor_id": "tuo",
+     "key": "resource.craft",
+     "value": {
+      "enum": "会拉坯"
+     }
+    },
+    {
+     "actor_id": "tuo",
+     "key": "resource.craft_tier",
+     "value": {
+      "gauge": 1
+     }
+    }
+   ],
+   "state_schema": {
+    "schema_version": 1,
+    "states": [
+     {
+      "id": "st_fame",
+      "namespace": "world",
+      "scope_kind": "world",
+      "visibility": "public",
+      "display": {
+       "label": "窑厂名声",
+       "mode": {
+        "mode": "exact"
+       }
+      },
+      "value_type": {
+       "kind": "integer",
+       "min": 0,
+       "max": 100
+      },
+      "min": {
+       "type": "integer",
+       "value": 0
+      },
+      "max": {
+       "type": "integer",
+       "value": 100
+      },
+      "default_value": {
+       "type": "integer",
+       "value": 20
+      },
+      "changes_when": {
+       "up": "烧成一窑好货 +5、省城来人订货 +10",
+       "down": "塌一窑 -10、交不出货 -5"
+      }
+     },
+     {
+      "id": "st_back",
+      "namespace": "world",
+      "scope_kind": "actor",
+      "visibility": "public",
+      "display": {
+       "label": "腰伤",
+       "mode": {
+        "mode": "exact"
+       }
+      },
+      "value_type": {
+       "kind": "integer",
+       "min": 0,
+       "max": 10
+      },
+      "min": {
+       "type": "integer",
+       "value": 0
+      },
+      "max": {
+       "type": "integer",
+       "value": 10
+      },
+      "default_value": {
+       "type": "integer",
+       "value": 0
+      },
+      "changes_when": {
+       "up": "连着挑一个月柴 +1、搬窑砖闪了腰 +3",
+       "down": "歇一个月 -1"
+      }
+     }
+    ]
+   },
+   "generic_state_init": [
+    {
+     "scope": {
+      "scope": "world"
+     },
+     "state_id": "st_fame",
+     "value": {
+      "type": "integer",
+      "value": 20
+     }
+    },
+    {
+     "scope": {
+      "scope": "actor",
+      "actor_id": "player"
+     },
+     "state_id": "st_back",
+     "value": {
+      "type": "integer",
+      "value": 0
+     }
+    }
+   ],
+   "stage_ladder": {
+    "field": "resource.craft",
+    "tierField": "resource.craft_tier",
+    "maxTierGainPerLife": 1,
+    "stages": [
+     {
+      "name": "生手",
+      "tier": 0,
+      "days": 180
+     },
+     {
+      "name": "会拉坯",
+      "tier": 1,
+      "days": 720
+     },
+     {
+      "name": "会上釉",
+      "tier": 2,
+      "days": 1080
+     },
+     {
+      "name": "看得懂火",
+      "tier": 3,
+      "days": 1800
+     },
+     {
+      "name": "一窑不废",
+      "tier": 4
+     }
+    ]
+   },
+   "time_scale": {
+    "kind": "long",
+    "max_wait": "10y",
+    "calendar": {
+     "months": [
+      "正月",
+      "二月",
+      "三月",
+      "四月",
+      "五月",
+      "六月",
+      "七月",
+      "八月",
+      "九月",
+      "十月",
+      "冬月",
+      "腊月"
+     ],
+     "month_days": 30,
+     "start": {
+      "month": 3,
+      "day": 1
+     }
+    },
+    "over_time": [
+     {
+      "actor": "*",
+      "key": "resource.age",
+      "per_year": 1
+     }
+    ],
+    "gatherings": [
+     {
+      "label": "开窑节",
+      "place": "yard",
+      "every_days": 360,
+      "day": 200,
+      "start": 0,
+      "end": 40,
+      "who": [
+       "fan",
+       "tuo"
+      ],
+      "countdown": true
+     }
+    ]
+   },
+   "observatory": {
+    "open": [
+     "resource.age",
+     "resource.post",
+     "resource.craft"
+    ],
+    "pages": [
+     {
+      "id": "kiln",
+      "title": "窑厂",
+      "blocks": [
+       {
+        "type": "protagonist",
+        "show": [
+         {
+          "state": "resource.age",
+          "label": "年纪"
+         },
+         {
+          "state": "resource.post",
+          "label": "位置"
+         },
+         {
+          "state": "resource.craft",
+          "label": "手艺"
+         },
+         {
+          "state": "st_back",
+          "of": "player"
+         }
+        ]
+       },
+       {
+        "type": "readings",
+        "title": "窑厂",
+        "style": "bars",
+        "items": [
+         {
+          "state": "st_fame",
+          "of": "world"
+         }
+        ]
+       },
+       {
+        "type": "clock"
+       },
+       {
+        "type": "place"
+       },
+       {
+        "type": "holdings",
+        "title": "身上的东西"
+       }
+      ]
+     },
+     {
+      "id": "people",
+      "title": "人",
+      "blocks": [
+       {
+        "type": "person",
+        "who": "fan",
+        "show": [
+         {
+          "state": "resource.age",
+          "of": "fan"
+         },
+         {
+          "state": "resource.post",
+          "of": "fan"
+         }
+        ]
+       },
+       {
+        "type": "person",
+        "who": "tuo",
+        "show": [
+         {
+          "state": "resource.age",
+          "of": "tuo"
+         },
+         {
+          "state": "resource.post",
+          "of": "tuo"
+         },
+         {
+          "state": "resource.craft",
+          "of": "tuo"
+         }
+        ]
+       },
+       {
+        "type": "relations",
+        "title": "认识的人",
+        "with": "known"
+       },
+       {
+        "type": "clues",
+        "title": "经过的事"
+       }
+      ]
+     }
+    ]
+   },
+   "storylets": {
+    "id": "years",
+    "storylets": [
+     {
+      "id": "ev_first_pot",
+      "title": "第一只碗",
+      "summary": "老范把一团泥摔在你面前。“拉一只碗出来。拉得成，明天进作坊；拉不成，你去挑柴。”",
+      "player_facing": true,
+      "once": true,
+      "cooldown_ticks": 0,
+      "priority": 90,
+      "preconditions": [
+       {
+        "cond": "world_time_between",
+        "from_tick": 4,
+        "to_tick": 9000000000000000
+       }
+      ],
+      "choices": [
+       {
+        "id": "try",
+        "label": "坐下来，把手伸进泥里",
+        "actor": "player",
+        "kind": "explicit",
+        "requires": [],
+        "hooks": [
+         {
+          "advance_time": {
+           "actor": "player",
+           "ticks": 4
+          }
+         },
+         {
+          "learn_fact": {
+           "who": "player",
+           "fact": "f_first_pot"
+          }
+         },
+         {
+          "change_feeling": {
+           "from": {
+            "fixed": "fan"
+           },
+           "to": "player",
+           "dimension": "trust",
+           "by": 10
+          }
+         }
+        ],
+        "resolves": true
+       },
+       {
+        "id": "ask",
+        "label": "请他先拉一只给你看",
+        "actor": "player",
+        "kind": "explicit",
+        "requires": [],
+        "hooks": [
+         {
+          "advance_time": {
+           "actor": "player",
+           "ticks": 4
+          }
+         },
+         {
+          "learn_fact": {
+           "who": "player",
+           "fact": "f_first_pot"
+          }
+         },
+         {
+          "change_feeling": {
+           "from": {
+            "fixed": "fan"
+           },
+           "to": "player",
+           "dimension": "affection",
+           "by": 10
+          }
+         }
+        ],
+        "resolves": true
+       }
+      ],
+      "reveals": [],
+      "tags": [
+       "size:big",
+       "waits"
+      ],
+      "prompt_hint": "主角没有拉过碗，这件事就一直在。隔了几年才办，老范照样会把那团泥摔过来，话里带上这几年。"
+     },
+     {
+      "id": "ev_neighbour",
+      "title": "隔壁少一把椅子",
+      "summary": "阿拓蹲在门口修椅子，缺一根榫。",
+      "player_facing": true,
+      "once": true,
+      "cooldown_ticks": 0,
+      "priority": 0,
+      "preconditions": [
+       {
+        "cond": "world_time_between",
+        "from_tick": 4,
+        "to_tick": 1920
+       }
+      ],
+      "choices": [
+       {
+        "id": "help",
+        "label": "削一根给他",
+        "actor": "player",
+        "kind": "explicit",
+        "requires": [],
+        "hooks": [
+         {
+          "advance_time": {
+           "actor": "player",
+           "ticks": 2
+          }
+         },
+         {
+          "change_feeling": {
+           "from": {
+            "fixed": "tuo"
+           },
+           "to": "player",
+           "dimension": "affection",
+           "by": 5
+          }
+         }
+        ],
+        "resolves": true
+       },
+       {
+        "id": "sit",
+        "label": "坐在旁边看他修",
+        "actor": "player",
+        "kind": "explicit",
+        "requires": [],
+        "hooks": [
+         {
+          "advance_time": {
+           "actor": "player",
+           "ticks": 2
+          }
+         },
+         {
+          "change_feeling": {
+           "from": {
+            "fixed": "tuo"
+           },
+           "to": "player",
+           "dimension": "trust",
+           "by": 5
+          }
+         }
+        ],
+        "resolves": true
+       }
+      ],
+      "reveals": [],
+      "tags": [
+       "size:small"
+      ],
+      "prompt_hint": "一件小事，过去了就过去了。"
+     },
+     {
+      "id": "ev_flood",
+      "title": "第三年夏天，山洪到了窑口",
+      "summary": "水漫过柴棚，离窑门还有两级台阶。窑里是阿拓头一窑自己装的货，火已经烧了一天一夜。",
+      "player_facing": true,
+      "once": true,
+      "cooldown_ticks": 0,
+      "priority": 100,
+      "preconditions": [
+       {
+        "cond": "world_time_between",
+        "from_tick": 78816,
+        "to_tick": 79200
+       }
+      ],
+      "choices": [
+       {
+        "id": "wall",
+        "label": "和阿拓一起垒土挡水，保他那一窑",
+        "actor": "player",
+        "kind": "explicit",
+        "requires": [],
+        "hooks": [
+         {
+          "advance_time": {
+           "actor": "player",
+           "ticks": 16
+          }
+         },
+         {
+          "learn_fact": {
+           "who": "player",
+           "fact": "f_flood_saved"
+          }
+         },
+         {
+          "change_feeling": {
+           "from": {
+            "fixed": "tuo"
+           },
+           "to": "player",
+           "dimension": "trust",
+           "by": 30
+          }
+         }
+        ],
+        "resolves": true
+       },
+       {
+        "id": "fan",
+        "label": "先把老范背下山，窑不管了",
+        "actor": "player",
+        "kind": "explicit",
+        "requires": [],
+        "hooks": [
+         {
+          "advance_time": {
+           "actor": "player",
+           "ticks": 16
+          }
+         },
+         {
+          "learn_fact": {
+           "who": "player",
+           "fact": "f_flood_left"
+          }
+         },
+         {
+          "change_feeling": {
+           "from": {
+            "fixed": "fan"
+           },
+           "to": "player",
+           "dimension": "affection",
+           "by": 30
+          }
+         },
+         {
+          "change_feeling": {
+           "from": {
+            "fixed": "tuo"
+           },
+           "to": "player",
+           "dimension": "resentment",
+           "by": 10
+          }
+         }
+        ],
+        "resolves": true
+       }
+      ],
+      "reveals": [],
+      "tags": [
+       "size:big"
+      ],
+      "prompt_hint": "先写主角这两年在窑厂怎么过的，再写水是怎么上来的。人不在窑厂，就先写怎么赶到的。主角说着话办成了，也算办成。",
+      "interrupts_wait": true
+     },
+     {
+      "id": "ev_buyer",
+      "title": "第五年秋天，省城来人订货",
+      "summary": "来人要三百只一样的碗，开的价够窑厂吃两年。老范说一样的碗不烧。",
+      "player_facing": true,
+      "once": true,
+      "cooldown_ticks": 0,
+      "priority": 60,
+      "preconditions": [
+       {
+        "cond": "world_time_between",
+        "from_tick": 155712,
+        "to_tick": 156384
+       }
+      ],
+      "choices": [
+       {
+        "id": "take",
+        "label": "劝老范接下来，自己来拉这三百只",
+        "actor": "player",
+        "kind": "explicit",
+        "requires": [],
+        "hooks": [
+         {
+          "advance_time": {
+           "actor": "player",
+           "ticks": 8
+          }
+         },
+         {
+          "learn_fact": {
+           "who": "player",
+           "fact": "f_buyer_yes"
+          }
+         },
+         {
+          "change_feeling": {
+           "from": {
+            "fixed": "fan"
+           },
+           "to": "player",
+           "dimension": "resentment",
+           "by": 10
+          }
+         }
+        ],
+        "resolves": true
+       },
+       {
+        "id": "refuse",
+        "label": "站老范这边，把人送到山口",
+        "actor": "player",
+        "kind": "explicit",
+        "requires": [],
+        "hooks": [
+         {
+          "advance_time": {
+           "actor": "player",
+           "ticks": 8
+          }
+         },
+         {
+          "learn_fact": {
+           "who": "player",
+           "fact": "f_buyer_no"
+          }
+         },
+         {
+          "change_feeling": {
+           "from": {
+            "fixed": "fan"
+           },
+           "to": "player",
+           "dimension": "trust",
+           "by": 15
+          }
+         }
+        ],
+        "resolves": true
+       }
+      ],
+      "reveals": [],
+      "tags": [
+       "size:big"
+      ],
+      "prompt_hint": "先写这几年窑厂过得怎么样，再写人是怎么来的。"
+     },
+     {
+      "id": "ev_hand_over",
+      "title": "第九年冬天，老范把钥匙放在桌上",
+      "summary": "老范的手抖得拿不住刀了。钥匙只有一把，桌边坐着你和阿拓。",
+      "player_facing": true,
+      "once": true,
+      "cooldown_ticks": 0,
+      "priority": 100,
+      "preconditions": [
+       {
+        "cond": "world_time_between",
+        "from_tick": 299616,
+        "to_tick": 300000
+       }
+      ],
+      "choices": [
+       {
+        "id": "mine",
+        "label": "把钥匙拿过来",
+        "actor": "player",
+        "kind": "explicit",
+        "requires": [],
+        "hooks": [
+         {
+          "advance_time": {
+           "actor": "player",
+           "ticks": 4
+          }
+         },
+         {
+          "learn_fact": {
+           "who": "player",
+           "fact": "f_key_mine"
+          }
+         },
+         {
+          "mutate_state": {
+           "actor": "player",
+           "key": "resource.post",
+           "value": {
+            "enum": "掌窑"
+           }
+          }
+         },
+         {
+          "mutate_state": {
+           "actor": {
+            "fixed": "fan"
+           },
+           "key": "resource.post",
+           "value": {
+            "enum": "歇手"
+           }
+          }
+         },
+         {
+          "change_feeling": {
+           "from": {
+            "fixed": "tuo"
+           },
+           "to": "player",
+           "dimension": "resentment",
+           "by": 15
+          }
+         }
+        ],
+        "resolves": true
+       },
+       {
+        "id": "his",
+        "label": "把钥匙推给阿拓",
+        "actor": "player",
+        "kind": "explicit",
+        "requires": [],
+        "hooks": [
+         {
+          "advance_time": {
+           "actor": "player",
+           "ticks": 4
+          }
+         },
+         {
+          "learn_fact": {
+           "who": "player",
+           "fact": "f_key_tuo"
+          }
+         },
+         {
+          "mutate_state": {
+           "actor": {
+            "fixed": "tuo"
+           },
+           "key": "resource.post",
+           "value": {
+            "enum": "掌窑"
+           }
+          }
+         },
+         {
+          "mutate_state": {
+           "actor": {
+            "fixed": "fan"
+           },
+           "key": "resource.post",
+           "value": {
+            "enum": "歇手"
+           }
+          }
+         },
+         {
+          "change_feeling": {
+           "from": {
+            "fixed": "tuo"
+           },
+           "to": "player",
+           "dimension": "trust",
+           "by": 20
+          }
+         }
+        ],
+        "resolves": true
+       }
+      ],
+      "reveals": [],
+      "tags": [
+       "size:big",
+       "played:no"
+      ],
+      "prompt_hint": "先看前面那场水是怎么了结的，不管是点了卡还是说着话办成的，阿拓的态度跟着变。钥匙归谁，由主角说了算，正文不要替他定。",
+      "interrupts_wait": true
+     },
+     {
+      "id": "au_flood",
+      "title": "那年的水没有人管",
+      "summary": "水退以后，阿拓那一窑全塌了。他一个人把碎片挑到山后倒了。",
+      "player_facing": false,
+      "once": true,
+      "cooldown_ticks": 0,
+      "trigger_events": [
+       "time.advanced",
+       "turn.committed"
+      ],
+      "preconditions": [
+       {
+        "cond": "world_time_between",
+        "from_tick": 79200,
+        "to_tick": 9000000000000000
+       },
+       {
+        "cond": "fact_unknown",
+        "actor": "player",
+        "fact": "f_flood_saved"
+       },
+       {
+        "cond": "fact_unknown",
+        "actor": "player",
+        "fact": "f_flood_left"
+       }
+      ],
+      "roles": {},
+      "beats": [
+       {
+        "id": "b1",
+        "kind": "npc_hook",
+        "prompt_hint": "水退以后，阿拓那一窑全塌了。他一个人把碎片挑到山后倒了。"
+       }
+      ],
+      "choices": [
+       {
+        "id": "go",
+        "label": "那年的水没有人管",
+        "actor": {
+         "fixed": "tuo"
+        },
+        "kind": "explicit",
+        "requires": [],
+        "hooks": [
+         {
+          "change_feeling": {
+           "from": {
+            "fixed": "tuo"
+           },
+           "to": "player",
+           "dimension": "resentment",
+           "by": 10
+          }
+         }
+        ],
+        "resolves": true
+       }
+      ],
+      "reveals": []
+     },
+     {
+      "id": "au_tuo_up",
+      "title": "阿拓出师",
+      "summary": "阿拓自己装的窑烧成了，老范让他坐上了师傅的凳子。",
+      "player_facing": false,
+      "once": true,
+      "cooldown_ticks": 0,
+      "trigger_events": [
+       "time.advanced",
+       "turn.committed"
+      ],
+      "preconditions": [
+       {
+        "cond": "world_time_between",
+        "from_tick": 106560,
+        "to_tick": 9000000000000000
+       }
+      ],
+      "roles": {},
+      "beats": [
+       {
+        "id": "b1",
+        "kind": "npc_hook",
+        "prompt_hint": "阿拓自己装的窑烧成了，老范让他坐上了师傅的凳子。"
+       }
+      ],
+      "choices": [
+       {
+        "id": "go",
+        "label": "阿拓出师",
+        "actor": {
+         "fixed": "tuo"
+        },
+        "kind": "explicit",
+        "requires": [],
+        "hooks": [
+         {
+          "mutate_state": {
+           "actor": {
+            "fixed": "tuo"
+           },
+           "key": "resource.post",
+           "value": {
+            "enum": "师傅"
+           }
+          }
+         }
+        ],
+        "resolves": true
+       }
+      ],
+      "reveals": []
+     },
+     {
+      "id": "au_key",
+      "title": "钥匙归了阿拓",
+      "summary": "老范等了些日子，没有等到回话，把钥匙给了阿拓。",
+      "player_facing": false,
+      "once": true,
+      "cooldown_ticks": 0,
+      "trigger_events": [
+       "time.advanced",
+       "turn.committed"
+      ],
+      "preconditions": [
+       {
+        "cond": "world_time_between",
+        "from_tick": 302400,
+        "to_tick": 9000000000000000
+       },
+       {
+        "cond": "fact_unknown",
+        "actor": "player",
+        "fact": "f_key_mine"
+       },
+       {
+        "cond": "fact_unknown",
+        "actor": "player",
+        "fact": "f_key_tuo"
+       }
+      ],
+      "roles": {},
+      "beats": [
+       {
+        "id": "b1",
+        "kind": "npc_hook",
+        "prompt_hint": "老范等了些日子，没有等到回话，把钥匙给了阿拓。"
+       }
+      ],
+      "choices": [
+       {
+        "id": "go",
+        "label": "钥匙归了阿拓",
+        "actor": {
+         "fixed": "fan"
+        },
+        "kind": "explicit",
+        "requires": [],
+        "hooks": [
+         {
+          "mutate_state": {
+           "actor": {
+            "fixed": "tuo"
+           },
+           "key": "resource.post",
+           "value": {
+            "enum": "掌窑"
+           }
+          }
+         }
+        ],
+        "resolves": true
+       }
+      ],
+      "reveals": []
+     },
+     {
+      "id": "au_fan_rest",
+      "title": "老范歇手",
+      "summary": "老范不再管窑，搬到了坡下的屋子。",
+      "player_facing": false,
+      "once": true,
+      "cooldown_ticks": 0,
+      "trigger_events": [
+       "time.advanced",
+       "turn.committed"
+      ],
+      "preconditions": [
+       {
+        "cond": "world_time_between",
+        "from_tick": 302400,
+        "to_tick": 9000000000000000
+       },
+       {
+        "cond": "fact_unknown",
+        "actor": "player",
+        "fact": "f_key_mine"
+       },
+       {
+        "cond": "fact_unknown",
+        "actor": "player",
+        "fact": "f_key_tuo"
+       }
+      ],
+      "roles": {},
+      "beats": [
+       {
+        "id": "b1",
+        "kind": "npc_hook",
+        "prompt_hint": "老范不再管窑，搬到了坡下的屋子。"
+       }
+      ],
+      "choices": [
+       {
+        "id": "go",
+        "label": "老范歇手",
+        "actor": {
+         "fixed": "fan"
+        },
+        "kind": "explicit",
+        "requires": [],
+        "hooks": [
+         {
+          "mutate_state": {
+           "actor": {
+            "fixed": "fan"
+           },
+           "key": "resource.post",
+           "value": {
+            "enum": "歇手"
+           }
+          }
+         }
+        ],
+        "resolves": true
+       }
+      ],
+      "reveals": []
+     }
+    ],
+    "autonomous_rules": [
+     {
+      "def_id": "au_flood",
+      "choice_id": "go"
+     },
+     {
+      "def_id": "au_tuo_up",
+      "choice_id": "go"
+     },
+     {
+      "def_id": "au_key",
+      "choice_id": "go"
+     },
+     {
+      "def_id": "au_fan_rest",
+      "choice_id": "go"
+     }
+    ]
+   }
+  }
+ },
+ "actors": [
+  {
+   "id": "player",
+   "display_name": "你",
+   "starting_location": "shop",
+   "records": {
+    "identity": "新来的学徒，二十岁。姓名、来历由玩家自己定。",
+    "goals": "在窑厂学会一门手艺。",
+    "greeting": "老范坐在轮盘后头，没有抬头，先看了你的手。“没沾过泥。”他把一团泥摔在案板上，水溅到你袖口。院子里有人在劈柴，那是阿拓。"
+   }
+  },
+  {
+   "id": "fan",
+   "display_name": "老范",
+   "starting_location": "shop",
+   "records": {
+    "identity": "窑厂的掌窑，五十八岁，烧了四十年碗。",
+    "speaking_style": "话短，看手不看脸。",
+    "goals": "把窑厂交给一个信得过的人。",
+    "hook": "他的右手去年开始抖，谁也没有告诉。"
+   }
+  },
+  {
+   "id": "tuo",
+   "display_name": "阿拓",
+   "starting_location": "yard",
+   "records": {
+    "identity": "窑厂的帮工，二十四岁，老范从小带大的。",
+    "speaking_style": "爱说笑，说到窑上的事就认真。",
+    "goals": "自己装一窑，自己烧成。"
+   }
+  }
+ ],
+ "knowledge_sources": [
+  {
+   "id": "book",
+   "name": "窑厂",
+   "entries": [
+    {
+     "id": "world",
+     "scope": "world_public",
+     "content": "山里有一座小窑厂，只烧碗。学徒挑柴、和泥，三年能自己拉坯，十年能看懂火。这里没有神怪，日子过得慢，变的是人。",
+     "activation": {
+      "kind": "always"
+     }
+    },
+    {
+     "id": "yard",
+     "scope": "world_public",
+     "content": "【窑场】一座龙窑顺着山坡爬上去，柴棚在窑口边上，再往下是溪。夏天水大。",
+     "activation": {
+      "kind": "world_info",
+      "rule": {
+       "primary": [
+        "窑场",
+        "龙窑",
+        "柴棚",
+        "窑口"
+       ],
+       "sticky": 2
+      }
+     }
+    },
+    {
+     "id": "shop",
+     "scope": "world_public",
+     "content": "【作坊】三张轮盘，靠窗那张是老范的。架子上晾着没上釉的碗。",
+     "activation": {
+      "kind": "world_info",
+      "rule": {
+       "primary": [
+        "作坊",
+        "轮盘",
+        "拉坯",
+        "上釉"
+       ],
+       "sticky": 2
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "opening_presets": [
+  {
+   "id": "open_first_day",
+   "name": "头一天",
+   "summary": "你背着铺盖，走进了窑厂。",
+   "default": true,
+   "starting_config_patch": {
+    "actors": [
+     [
+      "player",
+      "shop"
+     ]
+    ],
+    "clock_start": "08:00",
+    "opening_greeting": "老范坐在轮盘后头，没有抬头，先看了你的手。“没沾过泥。”他把一团泥摔在案板上，水溅到你袖口。院子里有人在劈柴，那是阿拓。"
+   }
+  }
+ ],
+ "agent_skills": [],
+ "generation_presets": [],
+ "quick_actions": [],
+ "text_rules": []
+}
