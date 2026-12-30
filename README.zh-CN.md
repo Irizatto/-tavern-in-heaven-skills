@@ -30,6 +30,7 @@
 - **游戏状态：** 自定义状态栏、随时间变的状态、组织、物品、NPC 的状态。
 - **75 种一流剧本设计：** 分 15 组，最后按题材给配方（`references/一流剧本设计矩阵.md`）。
 - **注入、召回与去重：** [怎么量、怎么查、怎么改，每种毛病都带前后数](tavern-in-heaven-script-authoring/references/注入召回与去重.md)。
+- **引擎认什么：** [每个字段认什么、默认是什么、写错会怎样，一张清单](tavern-in-heaven-script-authoring/references/引擎认什么.md)，附自查脚本 [check_engine_rules.py](tavern-in-heaven-script-authoring/scripts/check_engine_rules.py)，专找写了不生效、又不报错的地方。
 - **地图、势力、选项的格式：** [怎么写对、写错会怎样、怎么自查](tavern-in-heaven-script-authoring/references/地图势力与选项的格式.md)，附自查脚本 [check_format.py](tavern-in-heaven-script-authoring/scripts/check_format.py)。
 - **大事和琐事：** [奇遇为什么不出现、大事怎么自己上门、琐事怎么去掉、怎么按日历排大事、怎么不写套话](tavern-in-heaven-script-authoring/references/大事和琐事.md)，附一份可以导入的样例。
 - **跳过几天、几个月、很多年：** [一跳几年在哪停、错过的怎么算、年纪和职位怎么跟着变、自查清单](tavern-in-heaven-script-authoring/references/跳过几天和很多年.md)，附一份十年的样例，可以导入。

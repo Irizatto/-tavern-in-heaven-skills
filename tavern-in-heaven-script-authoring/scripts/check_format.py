@@ -350,8 +350,8 @@ def check_storylets(world, pack, problems, hints, where):
             problems["条件永远不成立"].append(f"{sid}：location {here} 不在 places 里")
         if not s.get("player_facing") and any(c.get("actor") == "player" for c in choices):
             hints["有玩家选项，但没写 player_facing: true"].append(sid)
-        if s.get("once") is False and not s.get("cooldown_ticks") and choices:
-            hints["写了 once: false，但冷却是 0，实际只会出现一次"].append(sid)
+        if s.get("once") is False and not s.get("cooldown_ticks") and choices and "standing" not in (s.get("tags") or []):
+            hints["写了 once: false，但冷却是 0，多半只会出现一次"].append(sid)
         modulo = False
         for c in walk_conditions([s.get("preconditions"), [x.get("requires") for x in choices]]):
             name, key = c["cond"], c.get("key")
@@ -575,7 +575,7 @@ def selftest():
     with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "templates", "青石渡.spworld.json"), encoding="utf-8") as f:
         text = f.read()
     assert check_whole(json.loads(text)) == ({}, {})
-    for cut in ("kind", "title", "roles", "clock"):  # 漏写一项，必须报“问题”
+    for cut in ("kind", "title", "label", "extra", "roles", "clock"):  # kind、title 引擎会补，不报；别的必须报“问题”
         doc = json.loads(text)
         cfg = doc["package"]["starting_config"]
         one = cfg["storylets"]["storylets"][0]
@@ -583,11 +583,15 @@ def selftest():
             del one["choices"][0]["kind"]
         elif cut == "title":
             del one["reveals"][0]["title"]
+        elif cut == "label":
+            del one["choices"][0]["label"]
+        elif cut == "extra":
+            one["note"] = "引擎不认的字段"
         elif cut == "roles":
             one["roles"] = ["aheng"]
         else:
             cfg["clock_start"] = 21
-        assert check_whole(doc)[0], cut
+        assert bool(check_whole(doc)[0]) == (cut not in ("kind", "title")), cut
     print("自测通过")
     return 0
 

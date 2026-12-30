@@ -1,6 +1,6 @@
 ---
 name: tavern-in-heaven-script-authoring
-description: Tavern in Heaven 剧本 SKILL：写、扩、升级、审 Tavern in Heaven 剧本（.spworld.json 世界包）和它的世界书时加载。内容：真值和世界书分开放；逐步搭一个能玩的包；世界书写法（深度注入、互斥组、概率、sticky/cooldown/delay、双键和条件词、二层递归、限时常驻、短形、抽取宏）；九垓的成熟设计（分段式开局、四面结构、轮盘、常驻极少）；发新版；校验；常见的坑；运行语义、叙事状态一致性与世界书注入反例（玄墟、全球冰封维护经验）；玩法闭环与资源守恒
+description: Tavern in Heaven 剧本 SKILL：写、扩、升级、审 Tavern in Heaven 剧本（.spworld.json 世界包）和它的世界书时加载。内容：真值和世界书分开放；逐步搭一个能玩的包；世界书写法（深度注入、互斥组、概率、sticky/cooldown/delay、双键和条件词、二层递归、限时常驻、短形、抽取宏）；九垓的成熟设计（分段式开局、四面结构、轮盘、常驻极少）；发新版；校验；常见的坑；运行语义、叙事状态一致性与世界书注入反例（玄墟、全球冰封维护经验）；玩法闭环与资源守恒；引擎认什么的清单和自查脚本
 ---
 
 # Tavern in Heaven 剧本 SKILL
@@ -118,10 +118,35 @@ python -I scripts/easy.py build 我的剧本.txt
 | 总在忙小事，没有大事来 | 大事是不是都绑在远处的地点上。照 `references/大事和琐事.md` 第 3 节，让它自己上门 |
 | 重复的打工/教导/杂事淹没主线 | 低价值自动触发奇遇压低 `priority`（如 `<= 10`）、拉长 `cooldown_ticks`（如 `>= 960`）；见 `references/大事和琐事.md` 4.2 |
 | 人物到处乱跑串戏（比如闯进闭关石室） | 特定 NPC 的奇遇别写 `location: None` 且缺 `co_located(player, actor)`；见 `references/大事和琐事.md` 3.5 |
-| 右下角「天书/书」独立面板突然不显示 | 查 `factions[*].resources` 是否误写了字符串（必须为整数）、`facts` 是否误写成对象（必须为 `[id, summary]`）、`gatherings.start/end` 是否误写成 `"09:00"` 字符串（必须为整数刻），以及 `book.entries[*].actions[*].storylet` 是否指向已删奇遇；见 `references/校验和常见的坑.md` 第 9 节 |
-| 大城/山门走过去没描写、原有奇观世界书不触发 | 查奇观世界书是否误设了 `delay_until_recursion: true` 或漏填真实城名/宗门名、是否用了非原生扁平 `keys` 格式；给核心大城和山门配 `once: true` 的首次抵达奇遇（`actor.moved`）与常驻景物总则 |
+| 右下角「天书/书」独立面板突然不显示 | 先查 `book.entries[*].actions[*].storylet` 是否指向已删的奇遇。旧版引擎里，`factions[*].resources` 写了文字（要写整数）、`facts` 写成对象（要写 `[id, summary]`）也会让整块消失；现在只丢写错的那一项，导入时有提示。见 `references/校验和常见的坑.md` 第 9 节 |
+| 大城/山门走过去没描写、原有奇观世界书不触发 | 查奇观世界书是否误设了 `delay_until_recursion: true` 或漏填真实城名/宗门名、是否把 `key`、`order` 写进了 `rule`（引擎不认，要写 `primary`、`placement.order`）；给核心大城和山门配 `once: true` 的首次抵达奇遇（`actor.moved`）与常驻景物总则 |
 | 状态一直不动 | “涨”“跌”是不是写得太空，换成具体的事 |
 | 说了“过三年”，走出门还是开头那一天 | 照 `references/跳过几天和很多年.md` 排年份、写标记 |
+
+### 最容易白写的十处
+
+这几处写错，多半不报错，只是不生效。每一处的完整规则在 `references/引擎认什么.md`。
+
+1. **状态没有起始值，面板上就没有它。** 只写 `default_value` 不算，要写进 `generic_state_init`。
+2. **想让数画成条，状态写 `"display": {"label": "…", "mode": {"mode": "bar"}}`。** 块上写 `"style": "bars"` 要新版引擎起才画条，还要上下限都有；旧版只有数字。
+3. **隐藏的状态，不要写进面板。** 玩家自己的 `hidden` 状态，写进面板照样会露出来，引擎不拦。
+4. **开局纽带 `relations` 的两头只能是人物。** 写两个组织，这一行直接跳过，没有提示。组织之间写 `factions` 的 `hostility`。
+5. **感情、性格、目标、约定、组织成员里，不能写不存在的人。** 写了，整本都建不了世界，导入时还不提醒。
+6. **买卖不写 `terms`，只能成交一次。** 寻常货物写 `"terms": {"max_sales": 99}`，最多 999。
+7. **给玩家的奇遇要写 `"player_facing": true`。** 收尾的选项要写 `"resolves": true`。
+8. **奇遇里不能有引擎不认的字段。** 奇遇这一层多一个，整件丢；选项里多一个，丢这个选项。
+9. **秘密要写 `holders`。** 不写，引擎不知道谁握着它。
+10. **这四样暂不支持，先别写：** 状态到数就触发（`thresholds` 的 `signals`）、资源自己回复（`regeneration`）、关系自己变淡（`decay`）、数不够就锁动作（`affordance_bindings`）。替代写法在 `references/引擎认什么.md` 1.8。
+
+写完跑一遍，它照清单查整本：
+
+```
+python -I scripts/check_engine_rules.py 我的剧本.spworld.json
+```
+
+“整本”“整段”要改到 0 处，“丢项”“悄悄”逐条看。它是照规则另写的，不是引擎本身，最后还要真的导入一次。
+
+**“新版引擎起”** 是什么意思：引擎刚改过的地方，旧版不是这样。文中会写旧版会怎样。照两版都行的写法写，最稳。
 
 ## 5. 写得好看
 
@@ -136,7 +161,7 @@ python -I scripts/easy.py build 我的剧本.txt
 - **琐事瘦身与降权。** 重复的打工、教导、开炉、差事类自动触发奇遇，不要和主线抢权重；保留存档兼容时，统一压低 `priority`（如 `<= 10`）并拉长 `cooldown_ticks`（如 `>= 960`，约 10 天），把舞台留给主线、截胡、红颜、宗门和秘境大戏。
 - **奖励与品阶匹配境界。** 机缘、道具、秘境按对应人物境界定阶（如天地玄黄 × 上中下品，天阶严格稀缺），覆盖功法、法器、丹药、特殊传承等多元品类，少用凡俗段子或清一色“残片/拓本”敷衍。
 - **冲突不硬喂饭，多给人前显圣。** 不降智对手、不强行送赢；在公开场合（茶楼、拍卖会、长街、大比、渡劫）写足围观议论与实力反转。
-- **校验与多语言隔离。** 增减状态数值用 `mutate_state`（加 `op: "add"`，别杜撰 `adjust_state`）；新增角色同步注册进 `actors`、`actor_refs`、`starting_config.actors`、`factions[*].members`，先查重名再新建；世界书只用引擎原生 `activation.rule`（别写扁平 `keys`）；不要把外文直接覆写进中文原包，也不要在同一书架目录里靠改 `.en.spworld.json` 后缀放双份，用独立目录或运行期覆盖层隔离。
+- **校验与多语言隔离。** 增减状态数值用 `mutate_state`（加 `op: "add"`，别杜撰 `adjust_state`）；新增角色同步注册进 `actors`、`actor_refs`、`starting_config.actors`、`factions[*].members`，先查重名再新建；世界书写引擎原生的 `activation`（扁平的 `keys` 只有在没写 `activation` 时，才会自动当成关键词；写在 `rule` 里的 `key`、`order` 不认）；不要把外文直接覆写进中文原包，也不要在同一书架目录里靠改 `.en.spworld.json` 后缀放双份，用独立目录或运行期覆盖层隔离。
 - **大城与山门给足首抵气象。** `package.locations` 只有裸地点 ID 时，给核心仙城与大宗山门补首次抵达奇遇（`once: true`、`actor.moved`）+ 常驻景物总则，并检查原有奇观世界书别卡在 `delay_until_recursion: true` 或漏写真实地名。
 - **盛会大比写出百宗格局与会后峰会。** 别把大比办成只有 8 个人或只有大宗门才来：按境界分榜（如炼气/筑基/结丹），每榜给足 26（含男主 1 席）+ 世家/仙朝特邀席位 = 30+ 人签表，把几十家小宗门与散修代表拉进会场，大比后再接一场高规格大能会盟（如除魔道外全界化神齐聚）。
 - **核心隐秘锁死，坚决清掉猎奇弹窗与章程。** 像“天书”这类主角专属秘密，用精短常驻世界书锁死“除主角外无人知晓”；清掉早期高优先级猎奇/泄密弹窗与重复打工琐事，但删奇遇时必须同步清理 `autonomous_rules`、`exclusive_with`、`book.entries[*].actions` 及后续奇遇里指向已删事件的 `fact_known`。
@@ -155,6 +180,7 @@ python -I scripts/easy.py build 我的剧本.txt
 | 找玩法点子，按题材挑 | `references/一流剧本设计矩阵.md` |
 | 会随时间变的状态、关系、阶段 | `references/状态写法.md` |
 | 组织、职位、手机、地图、成长、定期大事 | `references/世界规则与变量.md` |
+| 某个字段引擎认不认、默认是什么、写错会怎样 | `references/引擎认什么.md` |
 | 地图、势力、奇遇写了却没生效 | `references/地图势力与选项的格式.md` |
 | 大事自己上门、奇遇真的出现、去掉琐事、不写套话 | `references/大事和琐事.md` |
 | 让玩家能一跳几天、几个月、很多年 | `references/跳过几天和很多年.md` |

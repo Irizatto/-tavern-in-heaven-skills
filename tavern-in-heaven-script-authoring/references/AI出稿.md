@@ -53,7 +53,7 @@
 - `records`：身份是 `identity`，说话是 `speaking_style`，想要和目标是 `goals`，性格是 `temperament`，处境是 `situation`。每一项都是一段文字。
 - 随身的东西写进 `inventories`，钱写进 `balances`。钱的编号还要写进 `currency_ids`。故事里没有钱，也写一种，名字叫“元”。
 - 地上的东西写进 `place_inventories`：`["place_ferry", "item_rope", 1]`。地点有主人，写进 `proprietors`：`["place_teahouse", "npc_laowei"]`。能休息的地点，写进 `place_actions`：`{"place": "place_teahouse", "action": "rest"}`。
-- 卖的每样东西写一条 `offers`，写法见 `手写成品.md` 第 3 节。卖的人手里要有货，没写几件就给 10 件。
+- 卖的每样东西写一条 `offers`，写法见 `手写成品.md` 第 3 节。卖的人手里要有货，没写几件就给 10 件。`terms.max_sales` 写同样的数；不写 `terms`，只能成交一次。
 - 他对主角的感情写进 `relationships`，信任和好感两项，主角对他也写一份。陌生不写；认识是信任 10；友好是信任 30、好感 30；亲近是信任 60、好感 60；戒备是信任 -10、戒心 40；敌视是信任 -40、怨恨 40。
 
 **世界书。** 只写一本，编号 `book`，`knowledge_refs` 里也写上。

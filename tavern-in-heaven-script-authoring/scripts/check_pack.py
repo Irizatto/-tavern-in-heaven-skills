@@ -1,22 +1,23 @@
 """查成品 .spworld.json：每条说清在哪、错在哪、怎么改。只读，不改文件。
 
-只查引擎读不进、或读进去就没了的写法。字段名 2026-12-23 核对过。
-地图、势力、体积由 check_format.py 查，这里不重复。
+只查引擎读不进、或读进去就没了的写法。字段名 2026-12-30 核对过。
+地图、势力、体积由 check_format.py 查，写了不生效的由 check_engine_rules.py 查，这里不重复。
 """
 import difflib
 import json
 import re
 
 STORYLET = set("id title summary trigger_events preconditions roles location priority cooldown_ticks once exclusive_with expiration "
-               "beats choices reveals thread player_facing tags prompt_hint interrupts_wait".split())
-CHOICE = set("id label actor kind requires hooks advances_to resolves".split())
+               "beats choices reveals thread player_facing tags prompt_hint interrupts_wait each every_choice auto openings".split())
+CHOICE = set("id label actor kind requires hooks chances advances_to resolves later each every_choice".split())
 HOOKS = set("tell move mutate_state mutate_item_state lease_place update_place settle_rumor promise advance_time open_container take "
-            "adopt_goal give_item grant_item transform_item contest set_want learn_fact learn_skill change_state change_feeling "
+            "adopt_goal trade give_item grant_item transform_item contest set_want learn_fact learn_skill change_state change_feeling "
             "change_reputation change_hostility change_office play_match".split())
 CONDS = set("all any not fact_known fact_unknown relationship_cmp actor_present player_at co_located world_time_between "
             "world_time_modulo time_of_day promise_unresolved promise_settled item_held_by item_at container_holds state_field_cmp "
             "state_field_eq state_rank item_state_cmp place_owned_by place_condition_cmp place_leased_to rumor_settled skill_cmp "
-            "want_settled".split())
+            "want_settled state_cmp money_cmp calendar_date".split())
+SHORT_HOOKS = set("set add sub use".split())  # 短写法，引擎读包时自己展开
 OPENING = set("id name summary default starting_config_patch actor_overrides knowledge_sources knowledge_refs parts".split())
 NEEDS = {"storylets": "storylet", "edge_requirements": "edge-requirements", "travel_durations": "travel-durations"}
 WORDS = {"description": "summary", "desc": "summary", "title": "name"}
@@ -102,7 +103,7 @@ def check(doc):
             bad(f"actors 的 {who}", "没写他是谁", "在 records 里加 \"identity\": \"一句话说清身份\"")
         elif any(not isinstance(v, str) for v in records.values()):
             key = next(k for k, v in records.items() if not isinstance(v, str))
-            bad(f"actors 的 {who}", f"records.{key} 不是文字，整包读不进", "records 里每一项都写成一段文字，不写成列表或对象")
+            bad(f"actors 的 {who}", f"records.{key} 不是文字，这一格会被丢掉", "records 里每一项都写成一段文字，不写成列表或对象")
     if not places:
         bad("starting_config.places", "一个地点都没有", "写成 [\"地点id\", …]")
     for p in sorted(places):
@@ -216,33 +217,35 @@ def storylet(name, s, base, bad, place, person, facts, states, old_states):
         bad(name, "没有 title" + gone, "加上 \"title\": \"奇遇的名字\"")
     for key in sorted(set(s) - STORYLET):
         bad(name, f"有引擎不认的键 {key}{gone}", f"{like(key, STORYLET)}改成它，或者删掉")
-    if isinstance(s.get("roles"), list):
-        bad(name, "roles 写成了列表" + gone, "没有角色就删掉 roles；有就写成 {\"角色名\": {\"fixed\": \"人物id\"}}")
+    if isinstance(s.get("roles"), list) and any(not isinstance(r, dict) for r in s["roles"]):  # 列表里写清角色名和人的，引擎认
+        bad(name, "roles 写成了一串编号" + gone, "没有角色就删掉 roles；有就写成 {\"角色名\": {\"fixed\": \"人物id\"}}")
     for n, r in enumerate(s.get("reveals") or []):
-        if not isinstance(r, dict) or not r.get("title") or not r.get("fact"):
-            bad(name, f"reveals 第 {n + 1} 项少了 title 或 fact{gone}", "写成 {\"fact\": \"事实id\", \"title\": \"给玩家看的几个字\", \"secret\": false}")
+        if not isinstance(r, dict) or not r.get("fact"):
+            bad(name, f"reveals 第 {n + 1} 项少了 fact{gone}", "写成 {\"fact\": \"事实id\", \"title\": \"给玩家看的几个字\", \"secret\": false}")
         elif r["fact"] not in facts:
             bad(name, f"reveals 里的事实 {r['fact']} 不在 facts 里", f"{like(r['fact'], facts)}在 facts 里加上它")
-    if s.get("once") is False and not s.get("cooldown_ticks") and s.get("choices"):
-        bad(name, "写了可以重复，冷却却是 0，实际只出现一次", "加上 \"cooldown_ticks\": 96，96 是一天")
+    if s.get("once") is False and not s.get("cooldown_ticks") and s.get("choices") and "standing" not in (s.get("tags") or []):
+        bad(name, "写了可以重复，冷却却是 0，多半只出现一次", "加上 \"cooldown_ticks\": 96，96 是一天")
     for c in s.get("choices") or []:
         if not isinstance(c, dict):
             continue
         at = f"{name}的选项“{c.get('label') or c.get('id')}”"
         c = {**base, **c}
-        for key, sample in (("id", "\"c1\""), ("label", "\"选项的字\""), ("actor", "\"player\""), ("kind", "\"explicit\"")):
+        for key, sample in (("id", "\"c1\""), ("label", "\"选项的字\"")):  # actor、kind 不写，引擎补成玩家、普通选项
             if key not in c:
-                bad(at, f"没写 {key}{gone}", f"加上 \"{key}\": {sample}")
+                bad(at, f"没写 {key}，这个选项会被丢掉", f"加上 \"{key}\": {sample}")
         for key in sorted(set(c) - CHOICE):
-            bad(at, f"有引擎不认的键 {key}{gone}", f"{like(key, CHOICE)}改成它，或者删掉")
+            bad(at, f"有引擎不认的键 {key}，这个选项会被丢掉", f"{like(key, CHOICE)}改成它，或者删掉")
         for hook in c.get("hooks") or []:
             names = set(hook) if isinstance(hook, dict) else set()
+            if names & SHORT_HOOKS:
+                continue
             if len(names) != 1:
-                bad(at, "有一个结果不是只有一个键的对象" + gone, "一个结果写成 {\"learn_fact\": {…}}，几个结果写成几个对象")
+                bad(at, "有一个结果不是只有一个键的对象，这个选项会被丢掉", "一个结果写成 {\"learn_fact\": {…}}，几个结果写成几个对象")
                 continue
             kind = next(iter(names - {"of", "min", "max"}), None)
             if kind not in HOOKS:
-                bad(at, f"没有 {kind} 这种结果{gone}", f"{like(kind, HOOKS)}能写的有：{'、'.join(sorted(HOOKS))}")
+                bad(at, f"没有 {kind} 这种结果，这个选项会被丢掉", f"{like(kind, HOOKS)}能写的有：{'、'.join(sorted(HOOKS))}")
                 continue
             h = hook[kind] if isinstance(hook[kind], dict) else {}
             if kind == "change_state":
@@ -250,7 +253,7 @@ def storylet(name, s, base, bad, place, person, facts, states, old_states):
                 if state not in states:
                     bad(at, f"change_state 改的状态 {state} 不在 state_schema 里", f"{like(state, states)}改成有的状态")
                 if h.get("of") is None or "value" not in h:
-                    bad(at, "change_state 少了 of 或 value" + gone, "写成 {\"change_state\": {\"of\": {\"actor\": \"player\"}, \"state\": \"状态id\", \"op\": \"add\", \"value\": 5}}；世界的状态写 \"of\": \"world\"")
+                    bad(at, "change_state 少了 of 或 value，这个选项会被丢掉", "写成 {\"change_state\": {\"of\": {\"actor\": \"player\"}, \"state\": \"状态id\", \"op\": \"add\", \"value\": 5}}；世界的状态写 \"of\": \"world\"")
             if kind == "mutate_state" and h.get("key") not in old_states:
                 how = f"它在 state_schema 里，改用 {{\"change_state\": {{\"of\": {{\"actor\": \"player\"}}, \"state\": \"{h.get('key')}\", \"op\": \"add\", \"value\": 5}}}}" if h.get("key") in states else "先在 state_fields 里登记它"
                 bad(at, f"mutate_state 改的 {h.get('key')} 不在 state_fields 里", how)
@@ -261,7 +264,7 @@ def storylet(name, s, base, bad, place, person, facts, states, old_states):
                     person(at, one)
             if kind == "move":
                 if isinstance(h.get("to"), str):
-                    bad(at, "move 的 to 直接写了地点" + gone, f"改成 \"to\": {{\"fixed\": \"{h['to']}\"}}")
+                    bad(at, "move 的 to 直接写了地点，这个选项会被丢掉", f"改成 \"to\": {{\"fixed\": \"{h['to']}\"}}")
                 elif fixed(h.get("to")):
                     place(at, fixed(h["to"]))
     for d in walk([s.get("preconditions"), [c.get("requires") for c in s.get("choices") or [] if isinstance(c, dict)]]):
