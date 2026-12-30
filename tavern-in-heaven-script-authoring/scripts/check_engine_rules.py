@@ -240,6 +240,10 @@ class Check:
         for row in (dicts(self.cfg.get("states")) + [r for _, p in self.patches for r in dicts(p.get("states"))]):
             for key in row.get("set") or {}:
                 seeded[key].add("short")
+        # 同名状态在 state_fields 里也有时，引擎用 state_fields 那个；那边有能用的起始值，就不算没有
+        fielded = {r.get("key") for r in dicts(self.every("state_init"))
+                   if r.get("key") in self.fields and r.get("actor_id") in self.people
+                   and not self.fits(r["key"], r.get("value"))}
         for s in dicts(sch.get("states")):
             i = s.get("id")
             if not i:
@@ -279,7 +283,7 @@ class Check:
                 self.say("悄悄", "1.7", "changes_when 只认一句话，或 up、down", i)
             elif w is None and not s.get("formula") and s.get("mutability") != "immutable" and not INTERNAL.search(i):
                 self.say("悄悄", "1.7", "没有 changes_when，主持人不知道什么时候改它", i)
-            if vis not in ("hidden", "dev_only") and not s.get("formula") and i not in seeded:
+            if vis not in ("hidden", "dev_only") and not s.get("formula") and i not in seeded and i not in fielded:
                 self.say("悄悄", "1.1", "没有起始值：开局面板上没有它", i)
             if INTERNAL.search(i) and vis not in ("hidden", "dev_only"):
                 self.say("悄悄", "1.5", "id 像内部编号，默认面板和“其他状态”不画", i)
