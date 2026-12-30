@@ -1,0 +1,404 @@
+{
+  "format": "spworld",
+  "format_version": 2,
+  "manifest": {
+    "id": "zhezhong",
+    "name": "折钟观",
+    "version": "1.0.0",
+    "creator": "天堂制造",
+    "description": "沁秀城外的小宗门，只剩三个人和一口裂了的钟。每到夜里，钟里有人咳嗽。",
+    "extends": {
+      "id": "jiugai",
+      "min_version": "4.13.0"
+    }
+  },
+  "places": [
+    {
+      "id": "courtyard",
+      "name": "折钟观"
+    },
+    {
+      "id": "bell_tower",
+      "name": "折钟观·钟楼"
+    }
+  ],
+  "edges": [
+    [
+      "city_lcw_01_qinxiu",
+      "courtyard"
+    ],
+    [
+      "courtyard",
+      "bell_tower"
+    ]
+  ],
+  "actors": [
+    {
+      "id": "tao",
+      "display_name": "陶无声",
+      "starting_location": "bell_tower",
+      "records": {
+        "identity": "折钟观第九代观主，筑基后期，六十七岁。左耳聋了，是二十年前那一夜钟裂时震的。",
+        "speaking_style": "嗓门大，自己不知道。听不清就看人嘴唇，看漏了便笑一笑，“你再说一遍，对着这边说。”",
+        "temperament": "护短，爱面子，穷得理直气壮。观里漏雨，他先说是引水入观。",
+        "goals": "在自己闭眼以前，把钟里的人放出来，或者送走。",
+        "constraints": "绝不让两个徒弟夜里上钟楼。问起钟里是谁，他只说是一位客人；对方自己听见过咳嗽，他才肯往下讲。"
+      }
+    },
+    {
+      "id": "lu",
+      "display_name": "路迟",
+      "starting_location": "courtyard",
+      "records": {
+        "identity": "折钟观大弟子，炼气九层，二十三岁。原是沁秀城里偷儿，偷到观里，发现没有东西可偷，留下来做了饭。",
+        "speaking_style": "嘴快，爱报菜名，说正事时反倒压低声音。",
+        "temperament": "机灵，心软，最怕师父叹气。",
+        "goals": "攒够灵石，给师父治耳朵，不让师父知道钱是怎么来的。"
+      }
+    },
+    {
+      "id": "yan",
+      "display_name": "燕小满",
+      "starting_location": "courtyard",
+      "records": {
+        "identity": "折钟观小弟子，炼气三层，十四岁。五年前被人放在观门口，怀里揣着一小块青铜，和钟上缺的那角合得上。",
+        "speaking_style": "话少，一句是一句。不高兴就去扫地，扫得满院子灰。",
+        "temperament": "倔，记性极好，谁对她好一次，她能记三年。",
+        "goals": "弄明白自己怀里那块铜是谁给的。"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "id": "cough",
+      "text": "折钟观的裂钟里，夜里有人咳嗽，咳三声，停一停，再咳三声。"
+    },
+    {
+      "id": "guest",
+      "text": "折钟观的钟里封着第八代观主闻人钟。二十年前他替沁秀城挡下一场兽潮，把自己和兽王一起扣在了钟里。",
+      "known_by": [
+        "tao"
+      ]
+    }
+  ],
+  "knowledge_sources": [
+    {
+      "id": "book",
+      "name": "折钟观",
+      "entries": [
+        {
+          "id": "wb_zhezhong_01",
+          "scope": "world_public",
+          "activation": {
+            "kind": "world_info",
+            "rule": {
+              "primary": [
+                "折钟观",
+                "陶无声",
+                "路迟",
+                "燕小满",
+                "裂钟"
+              ],
+              "prevent_recursion": true,
+              "exclude_recursion": true,
+              "constant": false,
+              "scan_depth": 2
+            }
+          },
+          "content": "【折钟观】沁秀城西门外半山腰的小观，祖上出过两位元婴，如今上下三口人。观里最值钱的是一口裂了缝的青铜钟，缺着巴掌大一角。城里人笑它“敲不响的折钟观”，可每年入秋，总有几个老人提着新米上山，放在门口就走，不肯说为什么。"
+        }
+      ]
+    }
+  ],
+  "storylets": [
+    {
+      "id": "cough_at_night",
+      "title": "钟里有人咳嗽",
+      "summary": "天黑以后，钟楼上传来三声咳嗽。陶无声坐在楼梯口，对着空钟倒了一杯热茶。茶自己少了一半。",
+      "trigger_events": [
+        "turn.committed",
+        "actor.moved",
+        "time.advanced"
+      ],
+      "preconditions": [
+        {
+          "cond": "player_at",
+          "place": {
+            "fixed": "bell_tower"
+          }
+        },
+        {
+          "cond": "co_located",
+          "a": "player",
+          "b": {
+            "fixed": "tao"
+          }
+        },
+        {
+          "cond": "fact_unknown",
+          "actor": "player",
+          "fact": "cough"
+        },
+        {
+          "cond": "any",
+          "of": [
+            {
+              "cond": "time_of_day",
+              "from": "19:00",
+              "to": "24:00"
+            },
+            {
+              "cond": "time_of_day",
+              "from": "00:00",
+              "to": "05:00"
+            }
+          ]
+        }
+      ],
+      "location": {
+        "fixed": "bell_tower"
+      },
+      "priority": 48,
+      "once": true,
+      "beats": [
+        {
+          "id": "b1",
+          "kind": "player_choice",
+          "prompt_hint": "从那杯茶少下去写起。钟里的人不露面，只有咳嗽、热气和裂缝里透出的一点光。陶无声看见主角听见了，先慌，后松一口气。写到主角做完那件事为止，停在一个声音上。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "touch",
+          "label": "把手按在钟上，也咳三声",
+          "actor": "player",
+          "hooks": [
+            {
+              "advance_time": {
+                "actor": "player",
+                "ticks": 2
+              }
+            },
+            {
+              "learn_fact": {
+                "who": "player",
+                "fact": "cough"
+              }
+            },
+            {
+              "change_feeling": {
+                "from": {
+                  "fixed": "tao"
+                },
+                "to": "player",
+                "dimension": "trust",
+                "by": 12
+              }
+            }
+          ],
+          "resolves": true
+        },
+        {
+          "id": "ask",
+          "label": "替他把茶续上，问里头是谁",
+          "actor": "player",
+          "hooks": [
+            {
+              "advance_time": {
+                "actor": "player",
+                "ticks": 4
+              }
+            },
+            {
+              "learn_fact": {
+                "who": "player",
+                "fact": "cough"
+              }
+            },
+            {
+              "learn_fact": {
+                "who": "player",
+                "fact": "guest"
+              }
+            },
+            {
+              "change_feeling": {
+                "from": {
+                  "fixed": "tao"
+                },
+                "to": "player",
+                "dimension": "trust",
+                "by": 8
+              }
+            }
+          ],
+          "resolves": true
+        },
+        {
+          "id": "go",
+          "label": "轻手轻脚退下楼，只当没听见",
+          "actor": "player",
+          "hooks": [
+            {
+              "advance_time": {
+                "actor": "player",
+                "ticks": 1
+              }
+            },
+            {
+              "learn_fact": {
+                "who": "player",
+                "fact": "cough"
+              }
+            }
+          ],
+          "resolves": true
+        }
+      ],
+      "player_facing": true,
+      "tags": [
+        "zhezhong"
+      ]
+    },
+    {
+      "id": "missing_piece",
+      "title": "缺的那一角",
+      "summary": "燕小满把怀里那块青铜按进钟的缺口，严丝合缝。钟身亮了一下。底下有东西翻了个身，整座山跟着沉了一沉。",
+      "trigger_events": [
+        "turn.committed",
+        "actor.moved",
+        "time.advanced"
+      ],
+      "preconditions": [
+        {
+          "cond": "player_at",
+          "place": {
+            "fixed": "courtyard"
+          }
+        },
+        {
+          "cond": "co_located",
+          "a": "player",
+          "b": {
+            "fixed": "yan"
+          }
+        },
+        {
+          "cond": "fact_known",
+          "actor": "player",
+          "fact": "guest"
+        }
+      ],
+      "location": {
+        "fixed": "courtyard"
+      },
+      "priority": 52,
+      "once": true,
+      "beats": [
+        {
+          "id": "b1",
+          "kind": "player_choice",
+          "prompt_hint": "合上这一角，兽王出不来，闻人钟也出不来；拿掉这一角，两个都出得来。从铜角按进去那一刻写起，当场写到结果：钟里的老人自己开口说了最后一句话。燕小满要知道他是谁。写完这件事就有个了结，不留尾巴。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "close",
+          "label": "替她按住铜角，把钟合死",
+          "actor": "player",
+          "hooks": [
+            {
+              "advance_time": {
+                "actor": "player",
+                "ticks": 8
+              }
+            },
+            {
+              "change_feeling": {
+                "from": {
+                  "fixed": "yan"
+                },
+                "to": "player",
+                "dimension": "trust",
+                "by": 6
+              }
+            },
+            {
+              "change_feeling": {
+                "from": {
+                  "fixed": "tao"
+                },
+                "to": "player",
+                "dimension": "trust",
+                "by": 10
+              }
+            }
+          ],
+          "resolves": true
+        },
+        {
+          "id": "open",
+          "label": "拔下铜角，等里头的东西出来",
+          "actor": "player",
+          "hooks": [
+            {
+              "advance_time": {
+                "actor": "player",
+                "ticks": 8
+              }
+            },
+            {
+              "change_feeling": {
+                "from": {
+                  "fixed": "yan"
+                },
+                "to": "player",
+                "dimension": "affection",
+                "by": 15
+              }
+            },
+            {
+              "change_feeling": {
+                "from": {
+                  "fixed": "tao"
+                },
+                "to": "player",
+                "dimension": "fear",
+                "by": 10
+              }
+            }
+          ],
+          "resolves": true
+        },
+        {
+          "id": "let_her",
+          "label": "退开一步，让她自己选",
+          "actor": "player",
+          "hooks": [
+            {
+              "advance_time": {
+                "actor": "player",
+                "ticks": 8
+              }
+            },
+            {
+              "change_feeling": {
+                "from": {
+                  "fixed": "yan"
+                },
+                "to": "player",
+                "dimension": "trust",
+                "by": 18
+              }
+            }
+          ],
+          "resolves": true
+        }
+      ],
+      "player_facing": true,
+      "tags": [
+        "zhezhong"
+      ]
+    }
+  ]
+}
