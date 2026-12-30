@@ -58,7 +58,8 @@
           "payee_id": "laowei",
           "amount": 10,
           "currency": "copper",
-          "item": {"item_id": "storm_lamp", "from_actor_id": "laowei", "to_actor_id": "player", "quantity": 1}
+          "item": {"item_id": "storm_lamp", "from_actor_id": "laowei", "to_actor_id": "player", "quantity": 1},
+          "terms": {"max_sales": 10}
         }
       ],
       "facts": [["last_boat", "最后一班船酉时开。"], ["half_ticket_ok", "帮过阿蘅的人，拿半张票也能上船。"], ["warehouse_light", "旧货栈锁了三年，昨天夜里却有灯光。"]],
@@ -191,7 +192,7 @@
       "id": "laowei",
       "display_name": "老魏",
       "starting_location": "teahouse",
-      "records": {"identity": "渡口茶棚的掌柜，五十多岁，在这里坐了二十年。爱打听，也爱把打听来的事讲给人听。", "hook": "他柜台底下压着旧货栈的钥匙，从来没对人提过。", "tier": "supporting"},
+      "records": {"identity": "渡口茶棚的掌柜，五十多岁，在这里坐了二十年。爱打听，也爱把打听来的事讲给人听。", "hook": "他柜台底下压着旧货栈的钥匙，从来没对人提过。", "tier": "highlight"},
       "knowledge_refs": [],
       "tags": []
     }

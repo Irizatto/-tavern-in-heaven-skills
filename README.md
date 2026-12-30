@@ -43,6 +43,7 @@ Write, expand, upgrade and review a Tavern in Heaven scenario (a `.spworld.json`
 - **Game state:** custom state bars, time-based states, organisations, items, NPC states.
 - **75 proven designs** in 15 groups, with recipes by genre (`references/一流剧本设计矩阵.md`).
 - **Injection, recall and dedupe:** [what to measure, how to diagnose, how to fix, with before/after numbers](tavern-in-heaven-script-authoring/references/注入召回与去重.md) (Chinese reference).
+- **What the engine reads:** [every field, its default, and what happens when it is wrong](tavern-in-heaven-script-authoring/references/引擎认什么.md) (Chinese reference), with a checker, [check_engine_rules.py](tavern-in-heaven-script-authoring/scripts/check_engine_rules.py), that looks for things which are written but silently do nothing.
 - **Map, faction and choice formats:** [how to write them, what breaks, how to check](tavern-in-heaven-script-authoring/references/地图势力与选项的格式.md) (Chinese reference), with a checker script, [check_format.py](tavern-in-heaven-script-authoring/scripts/check_format.py).
 - **Big events and chores:** [why written events never show up, how to make big ones come to the player, how to cut chores, how to schedule by calendar, how to avoid stock phrases](tavern-in-heaven-script-authoring/references/大事和琐事.md), with a sample you can import.
 - **Skipping days, months and many years:** [where a long skip stops, what counts as gone by, ages, ranks and posts that move with the years, a checklist](tavern-in-heaven-script-authoring/references/跳过几天和很多年.md), with a ten-year sample you can import.

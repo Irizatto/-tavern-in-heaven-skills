@@ -406,7 +406,8 @@ class Build:
                         self.fill(f"“{p.name}”卖的“{m[1]}”没写有几件，给了 10 件")
                 self.table("offers", {"offer_id": f"offer_{p.id[4:]}_{item[5:]}", "issuer_id": p.id, "counterparty_id": "player",
                                       "payer_id": "player", "payee_id": p.id, "amount": price, "currency": self.coin_id,
-                                      "item": {"item_id": item, "from_actor_id": p.id, "to_actor_id": "player", "quantity": 1}})
+                                      "item": {"item_id": item, "from_actor_id": p.id, "to_actor_id": "player", "quantity": 1},
+                                      "terms": {"max_sales": min(max(stock[item][2], 1), 999)}})  # 不写 terms，引擎只让成交一次
             for row in stock.values():
                 self.table("inventories", row)
             for row in cash:
