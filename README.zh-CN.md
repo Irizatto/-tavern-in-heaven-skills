@@ -34,6 +34,7 @@
 - **地图、势力、选项的格式：** [怎么写对、写错会怎样、怎么自查](tavern-in-heaven-script-authoring/references/地图势力与选项的格式.md)，附自查脚本 [check_format.py](tavern-in-heaven-script-authoring/scripts/check_format.py)。
 - **大事和琐事：** [奇遇为什么不出现、大事怎么自己上门、琐事怎么去掉、怎么按日历排大事、怎么不写套话](tavern-in-heaven-script-authoring/references/大事和琐事.md)，附一份可以导入的样例。
 - **开局怎么写：** [给主角会改变玩法的东西、头一天三件事找上门、不管也有结果、换东家以后不空屋](tavern-in-heaven-script-authoring/references/开局怎么写.md)。
+- **试玩常见问题：** [28 局试玩里真碰到的毛病：奇遇断粮、地点跟不上正文、钱没进账、面板不动，附自己试玩的对照表](tavern-in-heaven-script-authoring/references/试玩常见问题.md)。
 - **写模组：** [给已有的剧本加地点、人物和故事，不改剧本](tavern-in-heaven-script-authoring/references/怎么写模组.md)，附样例和自查脚本 [check_mod.py](tavern-in-heaven-script-authoring/scripts/check_mod.py)。
 - **跳过几天、几个月、很多年：** [一跳几年在哪停、错过的怎么算、年纪和职位怎么跟着变、自查清单](tavern-in-heaven-script-authoring/references/跳过几天和很多年.md)，附一份十年的样例，可以导入。
 - **一个完整范例：** 大型修真剧本《九垓》是怎么搭的，每种设计都带数。
