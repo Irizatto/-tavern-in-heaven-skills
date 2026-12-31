@@ -120,7 +120,9 @@ python -I scripts/easy.py build 我的剧本.txt
 | 人物到处乱跑串戏（比如闯进闭关石室） | 特定 NPC 的奇遇别写 `location: None` 且缺 `co_located(player, actor)`；见 `references/大事和琐事.md` 3.5 |
 | 右下角「天书/书」独立面板突然不显示 | 先查 `book.entries[*].actions[*].storylet` 是否指向已删的奇遇。旧版引擎里，`factions[*].resources` 写了文字（要写整数）、`facts` 写成对象（要写 `[id, summary]`）也会让整块消失；现在只丢写错的那一项，导入时有提示。见 `references/校验和常见的坑.md` 第 9 节 |
 | 大城/山门走过去没描写、原有奇观世界书不触发 | 查奇观世界书是否误设了 `delay_until_recursion: true` 或漏填真实城名/宗门名、是否把 `key`、`order` 写进了 `rule`（引擎不认，要写 `primary`、`placement.order`）；给核心大城和山门配 `once: true` 的首次抵达奇遇（`actor.moved`）与常驻景物总则 |
-| 状态一直不动 | “涨”“跌”是不是写得太空，换成具体的事 |
+| 状态一直不动 | “涨”“跌”是不是写得太空，换成具体的事；是不是只有点了奇遇才会动。见 `references/试玩常见问题.md` 第 4 节 |
+| 玩到十几回合，奇遇全空 | 主线的下一件是不是只在夜里来，是不是都认死了地点。见 `references/试玩常见问题.md` 第 1 节 |
+| 正文到了别处，时钟和地点还在原地 | 选项里有没有写 `move`；一座大地方有没有分成几个地点。见 `references/试玩常见问题.md` 第 2 节 |
 | 说了“过三年”，走出门还是开头那一天 | 照 `references/跳过几天和很多年.md` 排年份、写标记 |
 
 ### 最容易白写的十处
@@ -189,6 +191,7 @@ python -I scripts/check_engine_rules.py 我的剧本.spworld.json
 | 课表、比赛、限时任务 | `references/进度与时间同步.md` |
 | 改版本，让已经在玩的人也拿到 | `references/发新版和升级.md` |
 | 交付前逐项查 | `references/校验和常见的坑.md` |
+| 自己试玩一局：玩起来才看得见的毛病，看什么、怎么改 | `references/试玩常见问题.md` |
 
 **剧本做大以后再看：**
 
